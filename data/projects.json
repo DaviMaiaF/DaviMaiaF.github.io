@@ -1,1 +1,240 @@
-[]
+{
+  "featured": [
+    {
+      "id": "decada",
+      "folder": "decada",
+      "name": "Década",
+      "summary": "App que transforma o plano da nutricionista em lista de compras com custo por região, controle de despensa (também por foto, via API do Claude) e sugestão de receitas.",
+      "highlights": [
+        "Back-end em FastAPI com SQLAlchemy/Alembic e PostgreSQL 16; app em React Native/Expo com TypeScript, na arquitetura MVVM.",
+        "Autenticação com JWT e bcrypt, papéis de paciente, nutricionista e super usuário, e painel web do super usuário.",
+        "LGPD aplicada: consentimento, minimização de dados e exclusão real.",
+        "Pagamento por Pix pelo Abacate Pay, em modo de teste.",
+        "623 testes pytest e 531 Jest, CI no GitHub Actions, deploy no Render + Neon e APK gerado com EAS."
+      ],
+      "stack": [
+        "FastAPI",
+        "SQLAlchemy",
+        "Alembic",
+        "PostgreSQL",
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "JWT",
+        "pytest",
+        "Jest",
+        "GitHub Actions",
+        "API do Claude"
+      ],
+      "team": "Feito em equipe, com git flow.",
+      "public": true,
+      "repo": "https://github.com/DaviMaiaF/Decada-store",
+      "demo": null
+    },
+    {
+      "id": "scraping-transparencia",
+      "folder": "scraping-transparencia",
+      "name": "Scraping Transparência",
+      "summary": "Coleta de documentos de 8 portais de transparência do Sistema S, com armazenamento em Parquet, consultas em DuckDB e um portal web para explorar os dados.",
+      "highlights": [
+        "Coleta com Python e Playwright; API em FastAPI e portal web.",
+        "Paginação corrigida: a coleta da ABDI passou de 18 para 1.181 documentos.",
+        "Docker, deploy no Fly.io e automação com GitHub Actions."
+      ],
+      "stack": [
+        "Python",
+        "Playwright",
+        "Parquet",
+        "DuckDB",
+        "FastAPI",
+        "Docker",
+        "Fly.io",
+        "GitHub Actions"
+      ],
+      "team": "Em dupla com Mikael Regetz; o repositório é dele e privado.",
+      "public": false,
+      "repo": null,
+      "demo": null
+    },
+    {
+      "id": "libras-virtual",
+      "folder": "libras-virtual",
+      "name": "Libras Virtual",
+      "summary": "Reconhece o alfabeto manual de Libras em tempo real pela webcam e fala a letra reconhecida.",
+      "highlights": [
+        "MediaPipe Hands localiza os pontos da mão e um Random Forest classifica a letra.",
+        "Saída por voz que funciona offline.",
+        "Projeto acadêmico, com avaliação e limitações documentadas no repositório."
+      ],
+      "stack": [
+        "Python",
+        "MediaPipe",
+        "Random Forest"
+      ],
+      "team": null,
+      "public": true,
+      "repo": "https://github.com/DaviMaiaF/libras-virtual",
+      "demo": null
+    },
+    {
+      "id": "psicatalogo",
+      "folder": "psicatalogo",
+      "name": "PsiCatálogo",
+      "summary": "Catálogo de 175 clínicas de psicologia do DF e dos planos de saúde que cada uma aceita.",
+      "highlights": [
+        "Cruza dados públicos da ANS e do CNES com o Google Places.",
+        "Mapa interativo em Leaflet.",
+        "Site estático, sem dependências de build."
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Leaflet",
+        "ANS",
+        "CNES",
+        "Google Places"
+      ],
+      "team": null,
+      "public": true,
+      "repo": "https://github.com/DaviMaiaF/Psicologia-acessivel",
+      "demo": "https://davimaiaf.github.io/Psicologia-acessivel/"
+    },
+    {
+      "id": "chatbot-leads",
+      "folder": "chatbot-leads",
+      "name": "Chatbot de qualificação de leads",
+      "summary": "Chatbot no WhatsApp para qualificação de leads.",
+      "highlights": [
+        "WhatsApp Cloud API e fluxos no n8n, ligados por webhooks.",
+        "Respostas geradas com Google Gemini.",
+        "PostgreSQL rodando em Docker."
+      ],
+      "stack": [
+        "WhatsApp Cloud API",
+        "n8n",
+        "Gemini",
+        "PostgreSQL",
+        "Docker",
+        "Webhooks"
+      ],
+      "team": null,
+      "public": false,
+      "repo": null,
+      "demo": null
+    },
+    {
+      "id": "extrator-etcu",
+      "folder": "extrator-etcu",
+      "name": "Extrator do e-TCU",
+      "summary": "Lê PDFs de peças de instrução e gera uma planilha com processo, CNPJ, município, materialidade e proposta.",
+      "highlights": [
+        "Código privado; nenhum dado real é mostrado aqui."
+      ],
+      "stack": [
+        "Python"
+      ],
+      "team": null,
+      "public": false,
+      "repo": null,
+      "demo": null
+    },
+    {
+      "id": "site-oseil",
+      "folder": "site-oseil",
+      "name": "Site da Oseil Junior Engenharia",
+      "summary": "Site institucional da Oseil Junior Engenharia, feito como freelance para um cliente real.",
+      "highlights": [
+        "HTML, CSS e JavaScript puros, sem build e sem dependências."
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "team": null,
+      "public": false,
+      "repo": null,
+      "demo": null
+    }
+  ],
+  "others": [
+    {
+      "folder": "transporte-publico-df",
+      "name": "Sistema de Transporte Público DF",
+      "summary": "Projeto da disciplina de Teste de Software: login, mapa da frota, importação de CSV e agrupamento com K-Means.",
+      "repo": "https://github.com/DaviMaiaF/Sistema-Transporte-Publico-DF",
+      "demo": null
+    },
+    {
+      "folder": "api-hortifruti",
+      "name": "API Hortifruti",
+      "summary": "API em NestJS com TypeORM e SQLite.",
+      "repo": "https://github.com/DaviMaiaF/Programa-o-web-Hortifruti",
+      "demo": null
+    },
+    {
+      "folder": "dashboard-a3p",
+      "name": "Dashboard A3P",
+      "summary": "Painel do programa A3P do Ministério do Meio Ambiente, em Streamlit e Pandas, publicado no Fly.io.",
+      "repo": "https://github.com/DaviMaiaF/Dashboard-A3P",
+      "demo": "https://dash-a3p.fly.dev/"
+    },
+    {
+      "folder": "evasao-academica-ia",
+      "name": "Evasão acadêmica com IA",
+      "summary": "Análise de evasão acadêmica com árvore de decisão e lógica fuzzy.",
+      "repo": "https://github.com/DaviMaiaF/Evasao-academica-IA",
+      "demo": null
+    },
+    {
+      "folder": "disciplinas-ucb",
+      "name": "Trabalhos de disciplinas",
+      "summary": "Pipeline de CI/CD no GitLab com Java/Maven; Sudoku por backtracking e agente aspirador em C; exercícios em Prolog.",
+      "repo": null,
+      "demo": null
+    },
+    {
+      "folder": "app-pokedex",
+      "name": "Pokédex em React Native",
+      "summary": "App em Expo com TypeScript consumindo a PokéAPI.",
+      "repo": "https://github.com/DaviMaiaF/app-pokedex",
+      "demo": null
+    },
+    {
+      "folder": "pokedex-web",
+      "name": "Pokédex web",
+      "summary": "Versão web da Pokédex em HTML, CSS e JavaScript.",
+      "repo": "https://github.com/DaviMaiaF/Pokedex",
+      "demo": null
+    },
+    {
+      "folder": "tetris",
+      "name": "Tetris em Python",
+      "summary": "Tetris recriado em Python.",
+      "repo": "https://github.com/DaviMaiaF/Tetris-Game",
+      "demo": null
+    },
+    {
+      "folder": "jogo-slither",
+      "name": "Jogo Slither",
+      "summary": "Jogo feito em Python.",
+      "repo": "https://github.com/DaviMaiaF/Jogo-Slither",
+      "demo": null
+    },
+    {
+      "folder": "animated-cake",
+      "name": "Animated-Cake",
+      "summary": "Bolo de aniversário com velas que se apagam soprando no microfone.",
+      "repo": "https://github.com/DaviMaiaF/Animated-Cake",
+      "demo": "https://davimaiaf.github.io/Animated-Cake/"
+    },
+    {
+      "folder": "calculadora-financeira",
+      "name": "Calculadora Financeira em C",
+      "summary": "Projeto da disciplina de Estrutura de Dados na UCB.",
+      "repo": "https://github.com/DaviMaiaF/Calculadora-Financeira",
+      "demo": null
+    }
+  ]
+}
