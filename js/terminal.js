@@ -1,8 +1,9 @@
 "use strict";
 
 // Terminal digitável: um extra. Tudo o que ele mostra também está na página.
-// Usa el() e link() de main.js.
+// Usa el() e link() de main.js e as traduções de i18n.js.
 (() => {
+  const { t, tx } = window.i18n;
   const dialog = document.getElementById("terminal");
   const opener = document.querySelector(".terminal-open");
   if (!dialog || !opener || typeof dialog.showModal !== "function") {
@@ -15,14 +16,19 @@
   const input = dialog.querySelector(".term__input");
   const closeButton = dialog.querySelector(".term__close");
 
-  const sections = {
-    inicio: "Início",
-    habilidades: "Habilidades",
-    trajetoria: "Trajetória",
-    projetos: "Projetos",
-    certificados: "Certificados",
-    contato: "Contato",
+  // Seções da página (id) e os nomes aceitos no cd, em português e em inglês.
+  const sectionAliases = {
+    inicio: "inicio", home: "inicio",
+    habilidades: "habilidades", skills: "habilidades",
+    trajetoria: "trajetoria", journey: "trajetoria",
+    projetos: "projetos", projects: "projetos",
+    certificados: "certificados", certificates: "certificados",
+    contato: "contato", contact: "contato",
   };
+  const sectionNames = () =>
+    window.i18n.lang === "en"
+      ? ["home", "skills", "journey", "projects", "certificates", "contact"]
+      : ["inicio", "habilidades", "trajetoria", "projetos", "certificados", "contato"];
 
   const contacts = [
     ["e-mail", "mailto:maiadavi7@gmail.com", "maiadavi7@gmail.com"],
@@ -69,55 +75,53 @@
 
   const commands = {
     help: {
-      about: "mostra esta lista",
       run() {
-        line("Comandos disponíveis:");
-        Object.entries(commands).forEach(([name, command]) => {
-          line(strong(name.padEnd(10, " ")), muted(command.about));
+        line(t("term.available"));
+        Object.keys(commands).forEach((name) => {
+          line(strong(shownName(name).padEnd(10, " ")), muted(t(`term.about.${name}`)));
         });
-        line(muted("Dica: Tab completa, ↑ ↓ repetem comandos, Esc fecha."));
+        line(muted(t("term.tip")));
       },
     },
     whoami: {
-      about: "quem é o Davi",
       run() {
         line(strong("Davi Maia de Figueiredo"));
-        line("Engenheiro de software · dados, segurança e desenvolvimento. Brasília – DF.");
-        line("Estagiário de ciência de dados e desenvolvimento no TCU, procurando a primeira vaga júnior.");
+        line(t("term.whoami.role"));
+        line(t("term.whoami.now"));
       },
     },
     ls: {
-      about: "lista os projetos",
       run() {
         if (!projects.length) {
-          line(muted("Carregando projetos... tente de novo em um instante."));
+          line(muted(t("term.ls.loading")));
           return;
         }
         projects.forEach((project) => {
-          line(strong(`${project.folder}/`.padEnd(24, " ")), muted(project.name));
+          line(strong(`${project.folder}/`.padEnd(24, " ")), muted(tx(project.name)));
         });
-        line(muted("Use cat <projeto> para ver um deles, por exemplo: cat decada"));
+        line(muted(t("term.ls.hint")));
       },
     },
     cat: {
-      about: "mostra um projeto (cat decada)",
       args: () => projects.map((project) => project.folder),
       run(arg) {
         if (!arg) {
-          line("Diga qual projeto, por exemplo: cat decada. Use ls para ver a lista.");
+          line(t("term.cat.noArg"));
           return;
         }
         const wanted = normalize(arg).replace(/\/?(readme\.md)?$/, "").replace(/\/$/, "");
-        const project = projects.find((item) => item.folder === wanted || normalize(item.name) === wanted);
+        const project = projects.find((item) =>
+          item.folder === wanted || normalize(item.name.pt ?? item.name) === wanted || normalize(tx(item.name)) === wanted
+        );
         if (!project) {
-          line(`cat: ${arg}: projeto não encontrado. Use ls para ver a lista.`);
+          line(t("term.cat.notFound", { arg }));
           return;
         }
-        line(strong(project.name), muted(project.public ? "  (público)" : "  (privado)"));
-        line(project.summary);
-        const links = [pageLink(`#projeto-${project.id}`, "ver na página")];
-        if (project.repo) links.push(link(project.repo, "repositório"));
-        if (project.demo) links.push(link(project.demo, "ver online"));
+        line(strong(tx(project.name)), muted(`  (${t(project.public ? "proj.public" : "proj.private")})`));
+        line(tx(project.summary));
+        const links = [pageLink(`#projeto-${project.id}`, t("term.cat.onPage"))];
+        if (project.repo) links.push(link(project.repo, t("proj.repo")));
+        if (project.demo) links.push(link(project.demo, t("proj.demo")));
         const linkLine = line();
         links.forEach((item, index) => {
           if (index) linkLine.append(" · ");
@@ -126,47 +130,46 @@
       },
     },
     cd: {
-      about: "vai para uma seção (cd projetos)",
-      args: () => Object.keys(sections),
+      args: () => sectionNames(),
       run(arg) {
-        const target = normalize(arg || "~");
-        const id = target === "~" || target === "" ? "inicio" : target.replace(/^~\//, "");
-        if (!(id in sections)) {
-          line(`cd: ${arg}: seção não encontrada. Seções: ${Object.keys(sections).join(", ")}`);
+        const target = normalize(arg || "~").replace(/^~\/?/, "");
+        const id = target === "" ? "inicio" : sectionAliases[target];
+        if (!id) {
+          line(t("term.cd.notFound", { arg, list: sectionNames().join(", ") }));
           return;
         }
         navigated = true;
         dialog.close();
-        history.replaceState(null, "", `#${id}`);
+        history.replaceState(null, "", `${location.search}#${id}`);
         document.getElementById(id).scrollIntoView();
       },
     },
     contato: {
-      about: "e-mail, LinkedIn e GitHub",
       run() {
         contacts.forEach(([label, href, text]) => line(strong(label.padEnd(10, " ")), link(href, text)));
       },
     },
     clear: {
-      about: "limpa a tela",
       run() {
         output.replaceChildren();
       },
     },
     sudo: {
-      about: "tenta virar administrador",
       run() {
-        line("davi não está no arquivo sudoers. Este incidente será reportado.");
-        line(muted("Brincadeira. Mas se quiser contratar alguém júnior, "), pageLink("#contato", "fale comigo"), muted("."));
+        line(t("term.sudo.denied"));
+        line(muted(t("term.sudo.joke")), pageLink("#contato", t("term.sudo.link")), muted("."));
       },
     },
     exit: {
-      about: "fecha o terminal",
       run() {
         dialog.close();
       },
     },
   };
+
+  // "contact" também funciona, e é o nome mostrado quando o site está em inglês.
+  const commandAliases = { contact: "contato" };
+  const shownName = (name) => (window.i18n.lang === "en" && name === "contato" ? "contact" : name);
 
   const run = (raw) => {
     const text = raw.trim();
@@ -174,30 +177,29 @@
     if (!text) return;
 
     const [name, ...rest] = text.split(/\s+/);
-    const command = commands[normalize(name)];
+    const wanted = normalize(name);
+    const command = commands[commandAliases[wanted] ?? wanted];
     if (command) {
       command.run(rest.join(" "));
     } else {
-      line(`${name}: comando não encontrado. Digite help para ver os comandos.`);
+      line(t("term.notFound", { name }));
     }
   };
 
   /* ---------------- Completar com Tab ---------------- */
 
   const complete = () => {
-    const value = input.value;
-    const parts = value.split(/\s+/);
+    const parts = input.value.split(/\s+/);
     let options;
-    let prefix;
 
     if (parts.length <= 1) {
-      prefix = normalize(parts[0] || "");
-      options = Object.keys(commands).filter((name) => name.startsWith(prefix));
+      const prefix = normalize(parts[0] || "");
+      options = Object.keys(commands).map(shownName).filter((name) => name.startsWith(prefix));
       if (options.length === 1) input.value = `${options[0]} `;
     } else {
-      const command = commands[normalize(parts[0])];
+      const command = commands[commandAliases[normalize(parts[0])] ?? normalize(parts[0])];
       if (!command || !command.args) return;
-      prefix = normalize(parts.slice(1).join(" "));
+      const prefix = normalize(parts.slice(1).join(" "));
       options = command.args().filter((name) => name.startsWith(prefix));
       if (options.length === 1) input.value = `${parts[0]} ${options[0]}`;
     }
@@ -241,8 +243,8 @@
   opener.addEventListener("click", () => {
     dialog.showModal();
     if (!output.childElementCount) {
-      line("Bem-vindo! Este terminal é um extra: tudo o que ele mostra também está na página.");
-      line("Digite ", strong("help"), " e aperte Enter para ver os comandos.");
+      line(t("term.welcome"));
+      line(t("term.welcomeA"), strong("help"), t("term.welcomeB"));
     }
     input.focus();
   });
