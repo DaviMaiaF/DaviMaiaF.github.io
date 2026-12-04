@@ -1,10 +1,92 @@
-/* Etapa 1: layout mínimo. Paleta e visual de terminal chegam na etapa 2. */
+/* ==========================================================================
+   Tokens
+   Todo par texto/fundo foi medido: contraste AA (>= 4,5:1) nos dois temas.
+   ========================================================================== */
 
 :root {
+  /* Tema escuro (padrão) */
+  --bg: #0f1115;
+  --surface: #161a21;
+  --titlebar: #1f242d;
+  --border: #2c333e;
+  --text: #e6e8eb;
+  --text-muted: #9aa3ad;
+  --prompt-user: #4ade80;
+  --prompt-path: #7aa2f7;
+  --accent: #f5c26b;
+  --focus: #f5c26b;
+  --on-primary: #0f1115;
+  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45);
+  --dot-close: #ff5f57;
+  --dot-min: #febc2e;
+  --dot-max: #28c840;
+
+  /* Tipografia */
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Ubuntu", "Noto Sans", sans-serif;
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.625rem);
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+
+  /* Forma */
+  --radius: 0.5rem;
+  --radius-sm: 0.25rem;
+  --content-width: 60rem;
   --header-height: 3.5rem;
-  --font-mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: dark;
 }
+
+/* Tema claro: escolhido no botão ou vindo do sistema (sem escolha salva) */
+:root[data-theme="light"] {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --titlebar: #e6e8ec;
+  --border: #d0d4da;
+  --text: #1b1f24;
+  --text-muted: #59616b;
+  --prompt-user: #146c2e;
+  --prompt-path: #0b5cad;
+  --accent: #8a5a00;
+  --focus: #0b5cad;
+  --on-primary: #ffffff;
+  --shadow: 0 0.5rem 1.5rem rgb(15 17 21 / 0.08);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --titlebar: #e6e8ec;
+    --border: #d0d4da;
+    --text: #1b1f24;
+    --text-muted: #59616b;
+    --prompt-user: #146c2e;
+    --prompt-path: #0b5cad;
+    --accent: #8a5a00;
+    --focus: #0b5cad;
+    --on-primary: #ffffff;
+    --shadow: 0 0.5rem 1.5rem rgb(15 17 21 / 0.08);
+
+    color-scheme: light;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
 *,
 *::before,
@@ -14,90 +96,179 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-height);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   font-family: var(--font-text);
+  font-size: var(--text-base);
   line-height: 1.6;
-  /* Cores provisórias; tokens e modo escuro chegam na etapa 2. */
-  background: #fff;
-  color: #111;
+  background: var(--bg);
+  color: var(--text);
 }
 
-/* Acessibilidade */
-.skip-link {
-  position: absolute;
-  left: 0.5rem;
-  top: -3rem;
-  padding: 0.5rem 1rem;
-  background: #000;
-  color: #fff;
-  z-index: 100;
+a {
+  color: var(--prompt-path);
+  text-underline-offset: 0.2em;
 }
 
-.skip-link:focus {
-  top: 0.5rem;
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 main:focus {
   outline: none;
 }
 
-/* Cabeçalho e menu */
+code,
+kbd,
+.mono {
+  font-family: var(--font-mono);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -3rem;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* ==========================================================================
+   Cabeçalho e menu
+   ========================================================================== */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
   min-height: var(--header-height);
-  padding: 0 1rem;
-  background: #fff;
-  border-bottom: 1px solid #ccc;
+  padding: 0 var(--space-4);
+  background: var(--titlebar);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-header__brand {
+  margin-right: auto;
   font-family: var(--font-mono);
+  font-size: var(--text-sm);
   font-weight: 700;
-  color: inherit;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav__list {
   display: flex;
-  gap: 1rem;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .site-nav a {
-  color: inherit;
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+  background: var(--surface);
 }
 
 .site-nav a[aria-current="true"] {
-  font-weight: 700;
+  color: var(--prompt-user);
+}
+
+.site-nav a[aria-current="true"]::before {
+  content: "> ";
+}
+
+/* Botões do cabeçalho (menu e tema) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--text-muted);
+}
+
+.icon-btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* O botão é "Tema claro" (aria-pressed = claro ativo) e mostra o ícone
+   do tema para o qual vai trocar: sol no escuro, lua no claro. */
+.theme-toggle .icon-moon,
+.theme-toggle[aria-pressed="true"] .icon-sun {
+  display: none;
+}
+
+.theme-toggle[aria-pressed="true"] .icon-moon {
+  display: inline;
 }
 
 .nav-toggle {
   display: none;
-  font: inherit;
-  padding: 0.4rem 0.8rem;
 }
 
 @media (max-width: 47.99em) {
   .nav-toggle {
-    display: block;
+    display: inline-flex;
   }
 
   .site-nav {
@@ -106,8 +277,10 @@ main:focus {
     top: 100%;
     left: 0;
     right: 0;
-    background: #fff;
-    border-bottom: 1px solid #ccc;
+    padding: var(--space-2);
+    background: var(--titlebar);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
   }
 
   .site-nav.is-open {
@@ -116,32 +289,223 @@ main:focus {
 
   .site-nav__list {
     flex-direction: column;
-    gap: 0;
   }
 
   .site-nav a {
-    display: block;
-    padding: 0.75rem 1rem;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
   }
 }
 
-/* Seções */
+/* ==========================================================================
+   Janela de terminal
+   ========================================================================== */
+
 .section {
-  min-height: 60vh;
-  padding: 3rem 1rem;
-  max-width: 60rem;
+  max-width: var(--content-width);
   margin: 0 auto;
-  border-bottom: 1px dashed #ccc;
+  padding: var(--space-6) var(--space-4) 0;
 }
 
-.section__title {
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  margin: 0 0 1rem;
+.section:last-child {
+  padding-bottom: var(--space-6);
 }
+
+.window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--titlebar);
+  border-bottom: 1px solid var(--border);
+}
+
+.window__dots {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.window__dots span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.window__dots span:nth-child(1) { background: var(--dot-close); }
+.window__dots span:nth-child(2) { background: var(--dot-min); }
+.window__dots span:nth-child(3) { background: var(--dot-max); }
+
+.window__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Espaço à direita do mesmo tamanho das bolinhas, para centralizar o título */
+.window__bar::after {
+  content: "";
+  width: 3.05rem;
+  flex-shrink: 0;
+}
+
+.window__body {
+  padding: var(--space-5) var(--space-4);
+}
+
+@media (min-width: 48em) {
+  .window__body {
+    padding: var(--space-6);
+  }
+}
+
+.window__body > :first-child {
+  margin-top: 0;
+}
+
+.window__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Prompt e cursor
+   ========================================================================== */
+
+.command {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.command--hero {
+  font-size: var(--text-xl);
+}
+
+.prompt {
+  font-weight: 700;
+}
+
+.prompt__user { color: var(--prompt-user); }
+.prompt__sep { color: var(--text-muted); }
+.prompt__path { color: var(--prompt-path); }
+.prompt__sign { color: var(--text); }
+
+.command__text {
+  color: var(--text);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 0.15em;
+  vertical-align: text-bottom;
+  background: var(--prompt-user);
+  animation: blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.output {
+  color: var(--text);
+}
+
+.output--muted {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--text-muted);
+  text-decoration: none;
+}
+
+.btn--primary {
+  color: var(--on-primary);
+  background: var(--prompt-user);
+  border-color: var(--prompt-user);
+}
+
+.btn--primary:hover {
+  filter: brightness(1.08);
+  border-color: var(--prompt-user);
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
 
 .site-footer {
-  padding: 2rem 1rem;
+  padding: var(--space-5) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
   text-align: center;
-  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Movimento reduzido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cursor {
+    animation: none;
+  }
 }
