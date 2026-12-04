@@ -1,0 +1,9 @@
+# Notas internas do projeto (não publicar)
+CLAUDE.md
+.claude/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
