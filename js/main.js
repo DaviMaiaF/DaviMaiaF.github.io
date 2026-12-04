@@ -51,4 +51,31 @@
   );
 
   sections.forEach((section) => observer.observe(section));
+
+  // Tema claro/escuro. Sem escolha salva, segue o sistema.
+  const root = document.documentElement;
+  const themeToggle = document.querySelector(".theme-toggle");
+  const systemLight = window.matchMedia("(prefers-color-scheme: light)");
+
+  const currentTheme = () => root.dataset.theme || (systemLight.matches ? "light" : "dark");
+
+  const syncThemeToggle = () => {
+    themeToggle.setAttribute("aria-pressed", String(currentTheme() === "light"));
+  };
+
+  themeToggle.addEventListener("click", () => {
+    const next = currentTheme() === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch (error) {
+      /* localStorage indisponível: a escolha vale só nesta visita */
+    }
+    syncThemeToggle();
+  });
+
+  // Se o sistema mudar e não houver escolha salva, acompanha.
+  systemLight.addEventListener("change", syncThemeToggle);
+
+  syncThemeToggle();
 })();
