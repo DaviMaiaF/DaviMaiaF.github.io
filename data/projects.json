@@ -101,6 +101,28 @@
       "demo": "https://davimaiaf.github.io/Psicologia-acessivel/"
     },
     {
+      "id": "penguru",
+      "folder": "penguru",
+      "name": "Penguru",
+      "summary": "Site para aprender comandos Linux do zero, com abordagem direta e prática.",
+      "highlights": [
+        "HTML, CSS e JavaScript puros, servidos por nginx em um contêiner Docker.",
+        "Publicado no Fly.io."
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Docker",
+        "nginx",
+        "Fly.io"
+      ],
+      "team": "Feito em equipe; o repositório está na conta de uma colega.",
+      "public": true,
+      "repo": "https://github.com/carolinelima735/penguru",
+      "demo": "https://penguru-web.fly.dev/"
+    },
+    {
       "id": "chatbot-leads",
       "folder": "chatbot-leads",
       "name": "Chatbot de qualificação de leads",
