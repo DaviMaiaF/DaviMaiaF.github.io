@@ -1,0 +1,147 @@
+/* Etapa 1: layout mínimo. Paleta e visual de terminal chegam na etapa 2. */
+
+:root {
+  --header-height: 3.5rem;
+  --font-mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  line-height: 1.6;
+  /* Cores provisórias; tokens e modo escuro chegam na etapa 2. */
+  background: #fff;
+  color: #111;
+}
+
+/* Acessibilidade */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: #000;
+  color: #fff;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Cabeçalho e menu */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+  padding: 0 1rem;
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+}
+
+.site-header__brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-nav__list {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: inherit;
+}
+
+.site-nav a[aria-current="true"] {
+  font-weight: 700;
+}
+
+.nav-toggle {
+  display: none;
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+}
+
+@media (max-width: 47.99em) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Seções */
+.section {
+  min-height: 60vh;
+  padding: 3rem 1rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  border-bottom: 1px dashed #ccc;
+}
+
+.section__title {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+.site-footer {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
