@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada · Davi Maia de Figueiredo</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1f242d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="conteudo" class="section">
+    <div class="window">
+      <div class="window__bar">
+        <div class="window__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="window__title">davi@brasilia: ~</p>
+      </div>
+      <div class="window__body">
+        <p class="section-head__cmd" aria-hidden="true"><span class="prompt__sign">$</span> cd <span data-path></span></p>
+        <p class="output output--muted" aria-hidden="true">bash: cd: No such file or directory</p>
+
+        <div lang="pt-BR">
+          <h1 class="section-head__title">Página não encontrada</h1>
+          <p class="section-head__lead">O endereço não existe ou mudou de lugar.</p>
+        </div>
+        <div lang="en" style="margin-top: var(--space-5)">
+          <p class="section-head__title">Page not found</p>
+          <p class="section-head__lead">This address doesn't exist or has moved.</p>
+        </div>
+
+        <div class="btn-group">
+          <a class="btn btn--primary" href="/">Voltar ao início</a>
+          <a class="btn" href="/?lang=en" lang="en">Back to home (English)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Mostra o caminho pedido no "cd" (só texto, sem HTML).
+    let path = location.pathname;
+    try {
+      path = decodeURIComponent(path);
+    } catch (error) { /* endereço malformado: mostra como veio */ }
+    document.querySelector("[data-path]").textContent = path;
+  </script>
+</body>
+</html>
