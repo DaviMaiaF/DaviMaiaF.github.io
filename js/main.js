@@ -1,5 +1,8 @@
 "use strict";
 
+// Traduções (js/i18n.js carrega antes deste arquivo).
+const { t, tx } = window.i18n;
+
 (() => {
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.getElementById("site-nav");
@@ -75,8 +78,8 @@ function link(href, text) {
 
 function projectLinks(project) {
   const links = [];
-  if (project.repo) links.push(link(project.repo, "repositório"));
-  if (project.demo) links.push(link(project.demo, "ver online"));
+  if (project.repo) links.push(link(project.repo, t("proj.repo")));
+  if (project.demo) links.push(link(project.demo, t("proj.demo")));
   return links;
 }
 
@@ -86,12 +89,12 @@ function buildReadme(project, panelId) {
   return el("div", { className: "projects__readme", attrs: { id: panelId, hidden: "" } }, [
     el("p", { className: "readme__cmd", text: `$ cat ${project.folder}/README.md`, attrs: { "aria-hidden": "true" } }),
     project.highlights.length
-      ? el("ul", { className: "readme__highlights" }, project.highlights.map((item) => el("li", { text: item })))
+      ? el("ul", { className: "readme__highlights" }, project.highlights.map((item) => el("li", { text: tx(item) })))
       : null,
-    project.team ? el("p", { className: "readme__team", text: project.team }) : null,
-    el("ul", { className: "tags", attrs: { "aria-label": "Tecnologias" } }, project.stack.map((item) => el("li", { text: item }))),
+    project.team ? el("p", { className: "readme__team", text: tx(project.team) }) : null,
+    el("ul", { className: "tags", attrs: { "aria-label": t("proj.tech") } }, project.stack.map((item) => el("li", { text: tx(item) }))),
     el("p", { className: "readme__links" },
-      links.length ? links : [el("span", { className: "readme__private", text: "Código privado." })]
+      links.length ? links : [el("span", { className: "readme__private", text: t("proj.privateCode") })]
     ),
   ]);
 }
@@ -104,12 +107,15 @@ function buildFolder(project) {
     attrs: { type: "button", "aria-expanded": "false", "aria-controls": panelId },
   }, [
     el("span", { className: "projects__top" }, [
-      el("span", { className: "projects__name", text: project.name }),
-      el("span", { className: project.public ? "badge" : "badge badge--muted", text: project.public ? "público" : "privado" }),
+      el("span", { className: "projects__name", text: tx(project.name) }),
+      el("span", {
+        className: project.public ? "badge" : "badge badge--muted",
+        text: t(project.public ? "proj.public" : "proj.private"),
+      }),
       el("span", { className: "projects__folder-name", text: `~/projetos/${project.folder}`, attrs: { "aria-hidden": "true" } }),
     ]),
-    el("span", { className: "projects__summary", text: project.summary }),
-    el("span", { className: "projects__toggle", text: "detalhes", attrs: { "aria-hidden": "true" } }),
+    el("span", { className: "projects__summary", text: tx(project.summary) }),
+    el("span", { className: "projects__toggle", text: t("proj.details"), attrs: { "aria-hidden": "true" } }),
   ]);
   const readme = buildReadme(project, panelId);
 
@@ -129,9 +135,9 @@ function setFolderOpen(button, open) {
 function buildOther(project) {
   const links = projectLinks(project);
   const parts = [
-    el("span", { className: "others__name", text: project.name }),
+    el("span", { className: "others__name", text: tx(project.name) }),
     document.createTextNode(" — "),
-    el("span", { className: "others__summary", text: project.summary }),
+    el("span", { className: "others__summary", text: tx(project.summary) }),
   ];
   if (links.length) {
     parts.push(document.createTextNode(" "));
@@ -161,21 +167,38 @@ async function renderProjects() {
   const othersBox = document.querySelector("[data-others]");
   if (!featuredBox) return;
 
+  let data;
   try {
+    await window.i18n.ready;
     const response = await fetch("data/projects.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-
-    featuredBox.append(el("ul", { className: "projects__list" }, data.featured.map(buildFolder)));
-    data.others.forEach((project) => othersBox.append(buildOther(project)));
-
-    openProjectFromHash();
-    window.addEventListener("hashchange", openProjectFromHash);
+    data = await response.json();
   } catch (error) {
     featuredBox.append(el("p", { className: "output" }, [
-      document.createTextNode("Não foi possível carregar os projetos. Veja os repositórios em "),
+      document.createTextNode(t("proj.loadError")),
       link("https://github.com/DaviMaiaF", "github.com/DaviMaiaF"),
       document.createTextNode("."),
     ]));
+    return;
   }
+
+  // Desenha (ou redesenha, ao trocar o idioma) mantendo abertos os que estavam.
+  const draw = () => {
+    const open = new Set(
+      Array.from(featuredBox.querySelectorAll('.projects__folder[aria-expanded="true"]'), (button) =>
+        button.getAttribute("aria-controls"))
+    );
+    const list = el("ul", { className: "projects__list" }, data.featured.map(buildFolder));
+    featuredBox.querySelector(".projects__list")?.remove();
+    featuredBox.append(list);
+    list.querySelectorAll(".projects__folder").forEach((button) => {
+      if (open.has(button.getAttribute("aria-controls"))) setFolderOpen(button, true);
+    });
+    othersBox.replaceChildren(...data.others.map(buildOther));
+  };
+
+  draw();
+  document.addEventListener("i18n:change", draw);
+  openProjectFromHash();
+  window.addEventListener("hashchange", openProjectFromHash);
 }
