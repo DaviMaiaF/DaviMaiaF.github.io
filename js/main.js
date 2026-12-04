@@ -52,33 +52,6 @@
 
   sections.forEach((section) => observer.observe(section));
 
-  // Tema claro/escuro. Sem escolha salva, segue o sistema.
-  const root = document.documentElement;
-  const themeToggle = document.querySelector(".theme-toggle");
-  const systemLight = window.matchMedia("(prefers-color-scheme: light)");
-
-  const currentTheme = () => root.dataset.theme || (systemLight.matches ? "light" : "dark");
-
-  const syncThemeToggle = () => {
-    themeToggle.setAttribute("aria-pressed", String(currentTheme() === "light"));
-  };
-
-  themeToggle.addEventListener("click", () => {
-    const next = currentTheme() === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch (error) {
-      /* localStorage indisponível: a escolha vale só nesta visita */
-    }
-    syncThemeToggle();
-  });
-
-  // Se o sistema mudar e não houver escolha salva, acompanha.
-  systemLight.addEventListener("change", syncThemeToggle);
-
-  syncThemeToggle();
-
   renderProjects();
 })();
 
@@ -112,8 +85,6 @@ function buildReadme(project, panelId) {
 
   return el("div", { className: "projects__readme", attrs: { id: panelId, hidden: "" } }, [
     el("p", { className: "readme__cmd", text: `$ cat ${project.folder}/README.md`, attrs: { "aria-hidden": "true" } }),
-    el("h3", { className: "readme__title", text: project.name }),
-    el("p", { className: "readme__summary", text: project.summary }),
     project.highlights.length
       ? el("ul", { className: "readme__highlights" }, project.highlights.map((item) => el("li", { text: item })))
       : null,
@@ -127,13 +98,18 @@ function buildReadme(project, panelId) {
 
 function buildFolder(project) {
   const panelId = `readme-${project.id}`;
+  // Linha legível sem abrir: nome, público/privado, pasta e resumo.
   const button = el("button", {
     className: "projects__folder",
     attrs: { type: "button", "aria-expanded": "false", "aria-controls": panelId },
   }, [
-    el("span", { className: "projects__perms", text: project.public ? "drwxr-xr-x" : "drwx------", attrs: { "aria-hidden": "true" } }),
-    el("span", { className: "projects__visibility", text: project.public ? "público" : "privado" }),
-    el("span", { className: "projects__name", text: `${project.folder}/` }),
+    el("span", { className: "projects__top" }, [
+      el("span", { className: "projects__name", text: project.name }),
+      el("span", { className: project.public ? "badge" : "badge badge--muted", text: project.public ? "público" : "privado" }),
+      el("span", { className: "projects__folder-name", text: `~/projetos/${project.folder}`, attrs: { "aria-hidden": "true" } }),
+    ]),
+    el("span", { className: "projects__summary", text: project.summary }),
+    el("span", { className: "projects__toggle", text: "detalhes", attrs: { "aria-hidden": "true" } }),
   ]);
   const readme = buildReadme(project, panelId);
 
@@ -141,7 +117,8 @@ function buildFolder(project) {
     setFolderOpen(button, button.getAttribute("aria-expanded") !== "true");
   });
 
-  return el("li", { className: "projects__item", attrs: { id: `projeto-${project.id}` } }, [button, readme]);
+  const heading = el("h3", { className: "projects__heading" }, [button]);
+  return el("li", { className: "projects__item", attrs: { id: `projeto-${project.id}` } }, [heading, readme]);
 }
 
 function setFolderOpen(button, open) {
@@ -152,8 +129,8 @@ function setFolderOpen(button, open) {
 function buildOther(project) {
   const links = projectLinks(project);
   const parts = [
-    el("span", { className: "others__name", text: `${project.folder}/` }),
-    document.createTextNode(" "),
+    el("span", { className: "others__name", text: project.name }),
+    document.createTextNode(" — "),
     el("span", { className: "others__summary", text: project.summary }),
   ];
   if (links.length) {
