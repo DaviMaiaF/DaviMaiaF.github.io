@@ -7,16 +7,42 @@
   <meta name="description" content="Portfólio de Davi Maia de Figueiredo, engenheiro de software em Brasília: dados, segurança e desenvolvimento.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1f242d">
+  <!-- Boot só na primeira visita da sessão e nunca com movimento reduzido. -->
+  <script>
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("booted")) {
+        document.documentElement.classList.add("is-booting");
+      }
+    } catch (error) { /* sem sessionStorage: sem boot */ }
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/boot.js" defer></script>
+  <script src="js/timeline.js" defer></script>
+  <script src="js/terminal.js" defer></script>
 </head>
 <body>
+  <div class="boot" id="boot">
+    <div class="boot__log" aria-hidden="true">
+      <p><span class="boot__ok">[  OK  ]</span> Iniciando a sessão de davi em Brasília – DF</p>
+      <p><span class="boot__ok">[  OK  ]</span> Montando ~/projetos</p>
+      <p><span class="boot__ok">[  OK  ]</span> Carregando habilidades: dados, desenvolvimento, segurança</p>
+      <p><span class="boot__ok">[  OK  ]</span> Conectando ao estágio no TCU</p>
+      <p><span class="boot__ok">[  OK  ]</span> Started portfolio.service</p>
+    </div>
+    <button class="boot__skip btn" type="button">Pular abertura</button>
+  </div>
+
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
     <a class="site-header__brand" href="#inicio">
       <span class="prompt__user">davi@brasilia</span><span class="prompt__sep">:</span><span class="prompt__path">~</span><span class="prompt__sign">$</span>
     </a>
+
+    <button class="icon-btn terminal-open" type="button" aria-haspopup="dialog" aria-controls="terminal">
+      <span aria-hidden="true">&gt;_</span> terminal
+    </button>
 
     <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       Menu
@@ -187,38 +213,50 @@
             <p class="section-head__lead">Da entrada na faculdade até hoje, do mais recente para o mais antigo.</p>
           </header>
 
-          <ol class="gitlog">
-            <li class="gitlog__commit" id="commit-conclusao">
+          <div class="timeline-tools" data-timeline-tools hidden>
+            <div class="filters" role="group" aria-label="Filtrar trajetória">
+              <button class="filter" type="button" data-filter="todos" aria-pressed="true">Tudo</button>
+              <button class="filter" type="button" data-filter="estagio" aria-pressed="false">Estágios</button>
+              <button class="filter" type="button" data-filter="formacao" aria-pressed="false">Formação</button>
+              <button class="filter" type="button" data-filter="projeto" aria-pressed="false">Projetos</button>
+              <button class="filter" type="button" data-filter="certificado" aria-pressed="false">Certificados</button>
+            </div>
+            <p class="timeline-tools__hint" id="gitlog-hint">Dica: selecione um item e use <kbd>↑</kbd> <kbd>↓</kbd> para navegar.</p>
+            <p class="visually-hidden" data-timeline-status aria-live="polite"></p>
+          </div>
+
+          <ol class="gitlog" aria-describedby="gitlog-hint">
+            <li class="gitlog__commit" id="commit-conclusao" data-type="formacao">
               <p class="gitlog__head"><span class="gitlog__date">nov/2026</span> <span class="badge">Formação</span></p>
               <h3 class="gitlog__title">Conclusão de Engenharia de Software</h3>
               <p class="gitlog__body">Curso concluído na Universidade Católica de Brasília; colação em fevereiro de 2027.</p>
             </li>
-            <li class="gitlog__commit" id="commit-cisco">
+            <li class="gitlog__commit" id="commit-cisco" data-type="certificado">
               <p class="gitlog__head"><span class="gitlog__date">out/2026</span> <span class="badge">Certificado</span></p>
               <h3 class="gitlog__title">Introduction to Cybersecurity, Cisco</h3>
               <p class="gitlog__body">Primeiro certificado da trilha de segurança, pela Cisco Networking Academy.</p>
             </li>
-            <li class="gitlog__commit" id="commit-decada">
+            <li class="gitlog__commit" id="commit-decada" data-type="projeto">
               <p class="gitlog__head"><span class="gitlog__date">2026</span> <span class="badge">Projeto</span></p>
               <h3 class="gitlog__title">Década publicado em demonstração</h3>
               <p class="gitlog__body">O projeto de maior destaque: app de lista de compras a partir do plano da nutricionista, feito em equipe. <a href="#projeto-decada">Ver o projeto</a>.</p>
             </li>
-            <li class="gitlog__commit" id="commit-oseil">
+            <li class="gitlog__commit" id="commit-oseil" data-type="projeto">
               <p class="gitlog__head"><span class="gitlog__date">mai – jun/2026</span> <span class="badge">Freelance</span></p>
               <h3 class="gitlog__title">Site institucional da Oseil Junior Engenharia</h3>
               <p class="gitlog__body">Trabalho freelance para um cliente real, em HTML, CSS e JavaScript puros. <a href="#projeto-site-oseil">Ver o projeto</a>.</p>
             </li>
-            <li class="gitlog__commit" id="commit-tcu">
+            <li class="gitlog__commit" id="commit-tcu" data-type="estagio">
               <p class="gitlog__head"><span class="gitlog__date">jun/2025 – hoje</span> <span class="badge badge--now">Atual</span> <span class="badge">Estágio</span></p>
               <h3 class="gitlog__title">Estágio em Ciência de Dados e Desenvolvimento, TCU</h3>
               <p class="gitlog__body">No Tribunal de Contas da União: desenvolvimento em Oracle APEX e PL/SQL, consultas e procedimentos em SQL Server, tratamento de dados com Python e Pandas, e painéis em Power BI integrados ao ArcGIS.</p>
             </li>
-            <li class="gitlog__commit" id="commit-mma">
+            <li class="gitlog__commit" id="commit-mma" data-type="estagio">
               <p class="gitlog__head"><span class="gitlog__date">nov/2024 – jun/2025</span> <span class="badge">Estágio</span></p>
               <h3 class="gitlog__title">Estágio em Análise de Dados, Ministério do Meio Ambiente</h3>
               <p class="gitlog__body">Dashboard do programa A3P em Streamlit e Pandas, empacotado com Docker, e painéis em Power BI.</p>
             </li>
-            <li class="gitlog__commit" id="commit-ucb">
+            <li class="gitlog__commit" id="commit-ucb" data-type="formacao">
               <p class="gitlog__head"><span class="gitlog__date">2023</span> <span class="badge">Formação</span></p>
               <h3 class="gitlog__title">Início em Engenharia de Software, UCB</h3>
               <p class="gitlog__body">Primeiros projetos em C e Python.</p>
@@ -321,5 +359,21 @@
   <footer class="site-footer">
     <p>Davi Maia de Figueiredo · Brasília – DF</p>
   </footer>
+  <dialog class="term" id="terminal" aria-labelledby="terminal-title">
+    <div class="window term__window">
+      <div class="window__bar">
+        <div class="window__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h2 class="window__title" id="terminal-title">Terminal · digite <code>help</code></h2>
+        <button class="term__close" type="button" aria-label="Fechar terminal">×</button>
+      </div>
+      <div class="term__body">
+        <div class="term__output" role="log" aria-live="polite"></div>
+        <form class="term__form" autocomplete="off">
+          <span class="prompt term__prompt" aria-hidden="true"><span class="prompt__user">davi@brasilia</span><span class="prompt__sep">:</span><span class="prompt__path">~</span><span class="prompt__sign">$</span></span>
+          <input class="term__input" type="text" aria-label="Comando do terminal" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+        </form>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
