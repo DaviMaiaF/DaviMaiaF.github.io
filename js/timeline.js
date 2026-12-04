@@ -31,7 +31,7 @@
     const shown = visible();
     commits.forEach((commit) => commit.classList.toggle("is-last", commit === shown[shown.length - 1]));
     setCurrent(shown[0]);
-    status.textContent = `Mostrando ${shown.length} de ${commits.length} itens da trajetória.`;
+    status.textContent = window.i18n.t("tl.status", { shown: shown.length, total: commits.length });
   };
 
   filters.forEach((button) => {

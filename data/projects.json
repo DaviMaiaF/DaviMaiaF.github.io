@@ -4,13 +4,31 @@
       "id": "decada",
       "folder": "decada",
       "name": "Década",
-      "summary": "App que transforma o plano da nutricionista em lista de compras com custo por região, controle de despensa (também por foto, via API do Claude) e sugestão de receitas.",
+      "summary": {
+        "pt": "App que transforma o plano da nutricionista em lista de compras com custo por região, controle de despensa (também por foto, via API do Claude) e sugestão de receitas.",
+        "en": "App that turns the nutritionist's meal plan into a shopping list with cost by region, pantry tracking (also from a photo, via the Claude API) and recipe suggestions."
+      },
       "highlights": [
-        "Back-end em FastAPI com SQLAlchemy/Alembic e PostgreSQL 16; app em React Native/Expo com TypeScript, na arquitetura MVVM.",
-        "Autenticação com JWT e bcrypt, papéis de paciente, nutricionista e super usuário, e painel web do super usuário.",
-        "LGPD aplicada: consentimento, minimização de dados e exclusão real.",
-        "Pagamento por Pix pelo Abacate Pay, em modo de teste.",
-        "623 testes pytest e 531 Jest, CI no GitHub Actions, deploy no Render + Neon e APK gerado com EAS."
+        {
+          "pt": "Back-end em FastAPI com SQLAlchemy/Alembic e PostgreSQL 16; app em React Native/Expo com TypeScript, na arquitetura MVVM.",
+          "en": "Back end in FastAPI with SQLAlchemy/Alembic and PostgreSQL 16; app in React Native/Expo with TypeScript, using MVVM."
+        },
+        {
+          "pt": "Autenticação com JWT e bcrypt, papéis de paciente, nutricionista e super usuário, e painel web do super usuário.",
+          "en": "JWT and bcrypt authentication, patient, nutritionist and super-user roles, and a web panel for the super user."
+        },
+        {
+          "pt": "LGPD aplicada: consentimento, minimização de dados e exclusão real.",
+          "en": "LGPD (Brazil's data protection law) in practice: consent, data minimization and real deletion."
+        },
+        {
+          "pt": "Pagamento por Pix pelo Abacate Pay, em modo de teste.",
+          "en": "Pix payments through Abacate Pay, in test mode."
+        },
+        {
+          "pt": "623 testes pytest e 531 Jest, CI no GitHub Actions, deploy no Render + Neon e APK gerado com EAS.",
+          "en": "623 pytest and 531 Jest tests, CI on GitHub Actions, deployed on Render + Neon and APK built with EAS."
+        }
       ],
       "stack": [
         "FastAPI",
@@ -24,9 +42,15 @@
         "pytest",
         "Jest",
         "GitHub Actions",
-        "API do Claude"
+        {
+          "pt": "API do Claude",
+          "en": "Claude API"
+        }
       ],
-      "team": "Feito em equipe, com git flow.",
+      "team": {
+        "pt": "Feito em equipe, com git flow.",
+        "en": "Built as a team, using git flow."
+      },
       "public": true,
       "repo": "https://github.com/DaviMaiaF/Decada-store",
       "demo": null
@@ -35,11 +59,23 @@
       "id": "scraping-transparencia",
       "folder": "scraping-transparencia",
       "name": "Scraping Transparência",
-      "summary": "Coleta de documentos de 8 portais de transparência do Sistema S, com armazenamento em Parquet, consultas em DuckDB e um portal web para explorar os dados.",
+      "summary": {
+        "pt": "Coleta de documentos de 8 portais de transparência do Sistema S, com armazenamento em Parquet, consultas em DuckDB e um portal web para explorar os dados.",
+        "en": "Collects documents from 8 transparency portals of Brazil's Sistema S, stored as Parquet, queried with DuckDB and browsable through a web portal."
+      },
       "highlights": [
-        "Coleta com Python e Playwright; API em FastAPI e portal web.",
-        "Paginação corrigida: a coleta da ABDI passou de 18 para 1.181 documentos.",
-        "Docker, deploy no Fly.io e automação com GitHub Actions."
+        {
+          "pt": "Coleta com Python e Playwright; API em FastAPI e portal web.",
+          "en": "Scraping with Python and Playwright; FastAPI API and web portal."
+        },
+        {
+          "pt": "Paginação corrigida: a coleta da ABDI passou de 18 para 1.181 documentos.",
+          "en": "Fixed pagination: ABDI collection went from 18 to 1,181 documents."
+        },
+        {
+          "pt": "Docker, deploy no Fly.io e automação com GitHub Actions.",
+          "en": "Docker, deployed on Fly.io and automated with GitHub Actions."
+        }
       ],
       "stack": [
         "Python",
@@ -51,7 +87,10 @@
         "Fly.io",
         "GitHub Actions"
       ],
-      "team": "Em dupla com Mikael Regetz; o repositório é dele e privado.",
+      "team": {
+        "pt": "Em dupla com Mikael Regetz; o repositório é dele e privado.",
+        "en": "Built in a pair with Mikael Regetz; the repository is his and private."
+      },
       "public": false,
       "repo": null,
       "demo": null
@@ -60,11 +99,23 @@
       "id": "libras-virtual",
       "folder": "libras-virtual",
       "name": "Libras Virtual",
-      "summary": "Reconhece o alfabeto manual de Libras em tempo real pela webcam e fala a letra reconhecida.",
+      "summary": {
+        "pt": "Reconhece o alfabeto manual de Libras em tempo real pela webcam e fala a letra reconhecida.",
+        "en": "Recognizes the Libras (Brazilian Sign Language) manual alphabet in real time through the webcam and speaks the recognized letter."
+      },
       "highlights": [
-        "MediaPipe Hands localiza os pontos da mão e um Random Forest classifica a letra.",
-        "Saída por voz que funciona offline.",
-        "Projeto acadêmico, com avaliação e limitações documentadas no repositório."
+        {
+          "pt": "MediaPipe Hands localiza os pontos da mão e um Random Forest classifica a letra.",
+          "en": "MediaPipe Hands finds the hand landmarks and a Random Forest classifies the letter."
+        },
+        {
+          "pt": "Saída por voz que funciona offline.",
+          "en": "Voice output that works offline."
+        },
+        {
+          "pt": "Projeto acadêmico, com avaliação e limitações documentadas no repositório.",
+          "en": "Academic project, with evaluation and limitations documented in the repository."
+        }
       ],
       "stack": [
         "Python",
@@ -80,11 +131,23 @@
       "id": "psicatalogo",
       "folder": "psicatalogo",
       "name": "PsiCatálogo",
-      "summary": "Catálogo de 175 clínicas de psicologia do DF e dos planos de saúde que cada uma aceita.",
+      "summary": {
+        "pt": "Catálogo de 175 clínicas de psicologia do DF e dos planos de saúde que cada uma aceita.",
+        "en": "Catalog of 175 psychology clinics in the Federal District (Brasília) and the health plans each one accepts."
+      },
       "highlights": [
-        "Cruza dados públicos da ANS e do CNES com o Google Places.",
-        "Mapa interativo em Leaflet.",
-        "Site estático, sem dependências de build."
+        {
+          "pt": "Cruza dados públicos da ANS e do CNES com o Google Places.",
+          "en": "Cross-references public data from ANS and CNES with Google Places."
+        },
+        {
+          "pt": "Mapa interativo em Leaflet.",
+          "en": "Interactive map in Leaflet."
+        },
+        {
+          "pt": "Site estático, sem dependências de build.",
+          "en": "Static site, no build dependencies."
+        }
       ],
       "stack": [
         "HTML",
@@ -104,10 +167,19 @@
       "id": "penguru",
       "folder": "penguru",
       "name": "Penguru",
-      "summary": "Site para aprender comandos Linux do zero, com abordagem direta e prática.",
+      "summary": {
+        "pt": "Site para aprender comandos Linux do zero, com abordagem direta e prática.",
+        "en": "Website for learning Linux commands from scratch, with a direct, hands-on approach."
+      },
       "highlights": [
-        "HTML, CSS e JavaScript puros, servidos por nginx em um contêiner Docker.",
-        "Publicado no Fly.io."
+        {
+          "pt": "HTML, CSS e JavaScript puros, servidos por nginx em um contêiner Docker.",
+          "en": "Plain HTML, CSS and JavaScript, served by nginx in a Docker container."
+        },
+        {
+          "pt": "Publicado no Fly.io.",
+          "en": "Deployed on Fly.io."
+        }
       ],
       "stack": [
         "HTML",
@@ -117,7 +189,10 @@
         "nginx",
         "Fly.io"
       ],
-      "team": "Em dupla com Caroline Lima; fiz a atualização do site.",
+      "team": {
+        "pt": "Em dupla com Caroline Lima; fiz a atualização do site.",
+        "en": "Built in a pair with Caroline Lima; I did the site update."
+      },
       "public": true,
       "repo": "https://github.com/carolinelima735/penguru",
       "demo": "https://penguru-web.fly.dev/"
@@ -125,12 +200,27 @@
     {
       "id": "chatbot-leads",
       "folder": "chatbot-leads",
-      "name": "Chatbot de qualificação de leads",
-      "summary": "Chatbot no WhatsApp para qualificação de leads.",
+      "name": {
+        "pt": "Chatbot de qualificação de leads",
+        "en": "Lead qualification chatbot"
+      },
+      "summary": {
+        "pt": "Chatbot no WhatsApp para qualificação de leads.",
+        "en": "WhatsApp chatbot for lead qualification."
+      },
       "highlights": [
-        "WhatsApp Cloud API e fluxos no n8n, ligados por webhooks.",
-        "Respostas geradas com Google Gemini.",
-        "PostgreSQL rodando em Docker."
+        {
+          "pt": "WhatsApp Cloud API e fluxos no n8n, ligados por webhooks.",
+          "en": "WhatsApp Cloud API and n8n flows, connected through webhooks."
+        },
+        {
+          "pt": "Respostas geradas com Google Gemini.",
+          "en": "Replies generated with Google Gemini."
+        },
+        {
+          "pt": "PostgreSQL rodando em Docker.",
+          "en": "PostgreSQL running in Docker."
+        }
       ],
       "stack": [
         "WhatsApp Cloud API",
@@ -148,10 +238,19 @@
     {
       "id": "extrator-etcu",
       "folder": "extrator-etcu",
-      "name": "Extrator do e-TCU",
-      "summary": "Lê PDFs de peças de instrução e gera uma planilha com processo, CNPJ, município, materialidade e proposta.",
+      "name": {
+        "pt": "Extrator do e-TCU",
+        "en": "e-TCU Extractor"
+      },
+      "summary": {
+        "pt": "Lê PDFs de peças de instrução e gera uma planilha com processo, CNPJ, município, materialidade e proposta.",
+        "en": "Reads PDFs of case instruction documents and produces a spreadsheet with case number, CNPJ (company ID), municipality, materiality and proposal."
+      },
       "highlights": [
-        "Código privado; nenhum dado real é mostrado aqui."
+        {
+          "pt": "Código privado; nenhum dado real é mostrado aqui.",
+          "en": "Private code; no real data is shown here."
+        }
       ],
       "stack": [
         "Python"
@@ -164,10 +263,19 @@
     {
       "id": "site-oseil",
       "folder": "site-oseil",
-      "name": "Site da Oseil Junior Engenharia",
-      "summary": "Site institucional da Oseil Junior Engenharia, feito como freelance para um cliente real.",
+      "name": {
+        "pt": "Site da Oseil Junior Engenharia",
+        "en": "Oseil Junior Engenharia website"
+      },
+      "summary": {
+        "pt": "Site institucional da Oseil Junior Engenharia, feito como freelance para um cliente real.",
+        "en": "Company website for Oseil Junior Engenharia, built as freelance work for a real client."
+      },
       "highlights": [
-        "HTML, CSS e JavaScript puros, sem build e sem dependências."
+        {
+          "pt": "HTML, CSS e JavaScript puros, sem build e sem dependências.",
+          "en": "Plain HTML, CSS and JavaScript, no build and no dependencies."
+        }
       ],
       "stack": [
         "HTML",
@@ -183,78 +291,138 @@
   "others": [
     {
       "folder": "transporte-publico-df",
-      "name": "Sistema de Transporte Público DF",
-      "summary": "Projeto da disciplina de Teste de Software: login, mapa da frota, importação de CSV e agrupamento com K-Means.",
+      "name": {
+        "pt": "Sistema de Transporte Público DF",
+        "en": "DF Public Transit System"
+      },
+      "summary": {
+        "pt": "Projeto da disciplina de Teste de Software: login, mapa da frota, importação de CSV e agrupamento com K-Means.",
+        "en": "Software Testing course project: login, fleet map, CSV import and K-Means clustering."
+      },
       "repo": "https://github.com/DaviMaiaF/Sistema-Transporte-Publico-DF",
       "demo": null
     },
     {
       "folder": "api-hortifruti",
-      "name": "API Hortifruti",
-      "summary": "API em NestJS com TypeORM e SQLite.",
+      "name": {
+        "pt": "API Hortifruti",
+        "en": "Hortifruti API"
+      },
+      "summary": {
+        "pt": "API em NestJS com TypeORM e SQLite.",
+        "en": "API in NestJS with TypeORM and SQLite."
+      },
       "repo": "https://github.com/DaviMaiaF/Programa-o-web-Hortifruti",
       "demo": null
     },
     {
       "folder": "dashboard-a3p",
-      "name": "Dashboard A3P",
-      "summary": "Painel do programa A3P do Ministério do Meio Ambiente, em Streamlit e Pandas, publicado no Fly.io.",
+      "name": {
+        "pt": "Dashboard A3P",
+        "en": "A3P Dashboard"
+      },
+      "summary": {
+        "pt": "Painel do programa A3P do Ministério do Meio Ambiente, em Streamlit e Pandas, publicado no Fly.io.",
+        "en": "Dashboard for the Ministry of Environment's A3P program, in Streamlit and Pandas, deployed on Fly.io."
+      },
       "repo": "https://github.com/DaviMaiaF/Dashboard-A3P",
       "demo": "https://dash-a3p.fly.dev/"
     },
     {
       "folder": "evasao-academica-ia",
-      "name": "Evasão acadêmica com IA",
-      "summary": "Análise de evasão acadêmica com árvore de decisão e lógica fuzzy.",
+      "name": {
+        "pt": "Evasão acadêmica com IA",
+        "en": "Academic dropout with AI"
+      },
+      "summary": {
+        "pt": "Análise de evasão acadêmica com árvore de decisão e lógica fuzzy.",
+        "en": "Analysis of academic dropout with a decision tree and fuzzy logic."
+      },
       "repo": "https://github.com/DaviMaiaF/Evasao-academica-IA",
       "demo": null
     },
     {
       "folder": "disciplinas-ucb",
-      "name": "Trabalhos de disciplinas",
-      "summary": "Pipeline de CI/CD no GitLab com Java/Maven; Sudoku por backtracking e agente aspirador em C; exercícios em Prolog.",
+      "name": {
+        "pt": "Trabalhos de disciplinas",
+        "en": "Coursework"
+      },
+      "summary": {
+        "pt": "Pipeline de CI/CD no GitLab com Java/Maven; Sudoku por backtracking e agente aspirador em C; exercícios em Prolog.",
+        "en": "CI/CD pipeline on GitLab with Java/Maven; Sudoku by backtracking and a vacuum-cleaner agent in C; Prolog exercises."
+      },
       "repo": null,
       "demo": null
     },
     {
       "folder": "app-pokedex",
-      "name": "Pokédex em React Native",
-      "summary": "App em Expo com TypeScript consumindo a PokéAPI.",
+      "name": {
+        "pt": "Pokédex em React Native",
+        "en": "Pokédex in React Native"
+      },
+      "summary": {
+        "pt": "App em Expo com TypeScript consumindo a PokéAPI.",
+        "en": "Expo app with TypeScript consuming the PokéAPI."
+      },
       "repo": "https://github.com/DaviMaiaF/app-pokedex",
       "demo": null
     },
     {
       "folder": "pokedex-web",
       "name": "Pokédex web",
-      "summary": "Versão web da Pokédex em HTML, CSS e JavaScript.",
+      "summary": {
+        "pt": "Versão web da Pokédex em HTML, CSS e JavaScript.",
+        "en": "Web version of the Pokédex in HTML, CSS and JavaScript."
+      },
       "repo": "https://github.com/DaviMaiaF/Pokedex",
       "demo": null
     },
     {
       "folder": "tetris",
-      "name": "Tetris em Python",
-      "summary": "Tetris recriado em Python.",
+      "name": {
+        "pt": "Tetris em Python",
+        "en": "Tetris in Python"
+      },
+      "summary": {
+        "pt": "Tetris recriado em Python.",
+        "en": "Tetris remade in Python."
+      },
       "repo": "https://github.com/DaviMaiaF/Tetris-Game",
       "demo": null
     },
     {
       "folder": "jogo-slither",
-      "name": "Jogo Slither",
-      "summary": "Jogo feito em Python.",
+      "name": {
+        "pt": "Jogo Slither",
+        "en": "Slither game"
+      },
+      "summary": {
+        "pt": "Jogo feito em Python.",
+        "en": "Game made in Python."
+      },
       "repo": "https://github.com/DaviMaiaF/Jogo-Slither",
       "demo": null
     },
     {
       "folder": "animated-cake",
       "name": "Animated-Cake",
-      "summary": "Bolo de aniversário com velas que se apagam soprando no microfone.",
+      "summary": {
+        "pt": "Bolo de aniversário com velas que se apagam soprando no microfone.",
+        "en": "Birthday cake whose candles go out when you blow into the microphone."
+      },
       "repo": "https://github.com/DaviMaiaF/Animated-Cake",
       "demo": "https://davimaiaf.github.io/Animated-Cake/"
     },
     {
       "folder": "calculadora-financeira",
-      "name": "Calculadora Financeira em C",
-      "summary": "Projeto da disciplina de Estrutura de Dados na UCB.",
+      "name": {
+        "pt": "Calculadora Financeira em C",
+        "en": "Financial Calculator in C"
+      },
+      "summary": {
+        "pt": "Projeto da disciplina de Estrutura de Dados na UCB.",
+        "en": "Data Structures course project at UCB."
+      },
       "repo": "https://github.com/DaviMaiaF/Calculadora-Financeira",
       "demo": null
     }
