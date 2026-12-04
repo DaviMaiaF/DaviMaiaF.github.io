@@ -175,7 +175,8 @@ function openProjectFromHash() {
   const button = item && item.querySelector(".projects__folder");
   if (!button) return;
   setFolderOpen(button, true);
-  item.scrollIntoView();
+  // Rolagem imediata: a suave do CSS é interrompida enquanto a página ainda carrega.
+  item.scrollIntoView({ behavior: "instant", block: "start" });
 }
 
 async function renderProjects() {
