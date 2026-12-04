@@ -884,6 +884,15 @@ kbd,
   color: var(--accent);
 }
 
+.certs__verify {
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+a.certs__verify {
+  color: var(--prompt-path);
+}
+
 .contact__row {
   display: flex;
   flex-wrap: wrap;
