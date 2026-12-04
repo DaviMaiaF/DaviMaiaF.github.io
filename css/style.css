@@ -1,10 +1,10 @@
 /* ==========================================================================
    Tokens
-   Todo par texto/fundo foi medido: contraste AA (>= 4,5:1) nos dois temas.
+   Todo par texto/fundo foi medido: contraste AA (>= 4,5:1).
    ========================================================================== */
 
 :root {
-  /* Tema escuro (padrão) */
+  /* Tema escuro (o site é sempre escuro) */
   --bg: #0f1115;
   --surface: #161a21;
   --titlebar: #1f242d;
@@ -45,43 +45,6 @@
   --header-height: 3.5rem;
 
   color-scheme: dark;
-}
-
-/* Tema claro: escolhido no botão ou vindo do sistema (sem escolha salva) */
-:root[data-theme="light"] {
-  --bg: #f3f4f6;
-  --surface: #ffffff;
-  --titlebar: #e6e8ec;
-  --border: #d0d4da;
-  --text: #1b1f24;
-  --text-muted: #59616b;
-  --prompt-user: #146c2e;
-  --prompt-path: #0b5cad;
-  --accent: #8a5a00;
-  --focus: #0b5cad;
-  --on-primary: #ffffff;
-  --shadow: 0 0.5rem 1.5rem rgb(15 17 21 / 0.08);
-
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f3f4f6;
-    --surface: #ffffff;
-    --titlebar: #e6e8ec;
-    --border: #d0d4da;
-    --text: #1b1f24;
-    --text-muted: #59616b;
-    --prompt-user: #146c2e;
-    --prompt-path: #0b5cad;
-    --accent: #8a5a00;
-    --focus: #0b5cad;
-    --on-primary: #ffffff;
-    --shadow: 0 0.5rem 1.5rem rgb(15 17 21 / 0.08);
-
-    color-scheme: light;
-  }
 }
 
 /* ==========================================================================
@@ -239,27 +202,6 @@ kbd,
 
 .icon-btn:hover {
   border-color: var(--text-muted);
-}
-
-.icon-btn svg {
-  width: 1.1em;
-  height: 1.1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* O botão é "Tema claro" (aria-pressed = claro ativo) e mostra o ícone
-   do tema para o qual vai trocar: sol no escuro, lua no claro. */
-.theme-toggle .icon-moon,
-.theme-toggle[aria-pressed="true"] .icon-sun {
-  display: none;
-}
-
-.theme-toggle[aria-pressed="true"] .icon-moon {
-  display: inline;
 }
 
 .nav-toggle {
@@ -477,6 +419,517 @@ kbd,
 .btn--primary:hover {
   filter: brightness(1.08);
   border-color: var(--prompt-user);
+}
+
+/* ==========================================================================
+   Cabeçalho das seções: comando pequeno + título em português + frase
+   ========================================================================== */
+
+.section-head {
+  margin-bottom: var(--space-5);
+}
+
+.section-head__cmd {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.section-head__cmd .prompt__sign {
+  color: var(--prompt-user);
+}
+
+.section-head__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+
+.section-head__lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.subhead {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--prompt-path);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  vertical-align: 0.1em;
+}
+
+.badge--now {
+  color: var(--prompt-user);
+}
+
+.badge--muted {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Início
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 40em) {
+  .hero {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.hero__photo img {
+  display: block;
+  width: clamp(8.5rem, 30vw, 13rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--prompt-user);
+  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--border);
+}
+
+.hero__name {
+  margin: var(--space-2) 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+
+.hero__role {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: var(--prompt-path);
+}
+
+.hero__summary {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.command--idle {
+  margin: var(--space-5) 0 0;
+}
+
+/* ==========================================================================
+   Habilidades (neofetch)
+   ========================================================================== */
+
+.neofetch {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 40em) {
+  .neofetch {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.neofetch__art {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  color: var(--prompt-user);
+}
+
+.neofetch__info {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.neofetch__info dt {
+  display: inline;
+  font-weight: 700;
+  color: var(--prompt-user);
+}
+
+.neofetch__info dt::after {
+  content: ": ";
+}
+
+.neofetch__info dd {
+  display: inline;
+  margin: 0;
+}
+
+.neofetch__host {
+  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-1);
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.skills {
+  display: grid;
+  margin-top: var(--space-6);
+  gap: var(--space-5);
+}
+
+@media (min-width: 48em) {
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skills__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  color: var(--accent);
+}
+
+.skills__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills__list li {
+  padding: var(--space-1) 0;
+}
+
+.skills__where {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Trajetória (git log --graph)
+   ========================================================================== */
+
+.gitlog {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gitlog__commit {
+  position: relative;
+  padding: 0 0 var(--space-5) var(--space-6);
+}
+
+/* Linha do grafo */
+.gitlog__commit::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.9rem;
+  bottom: -0.2rem;
+  width: 2px;
+  background: var(--border);
+}
+
+.gitlog__commit:last-child::before {
+  display: none;
+}
+
+/* Nó do commit */
+.gitlog__commit::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.35rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--prompt-user);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.gitlog__commit:first-child::after {
+  background: var(--prompt-user);
+}
+
+.gitlog__head {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.gitlog__date {
+  color: var(--accent);
+}
+
+.gitlog__title {
+  margin: var(--space-1) 0;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.gitlog__body {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--text-muted);
+}
+
+.gitlog__commit:target .gitlog__title {
+  color: var(--prompt-user);
+}
+
+/* ==========================================================================
+   Projetos (ls -la + cat README.md)
+   ========================================================================== */
+
+.projects__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects__heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.projects__folder {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.projects__folder:hover {
+  border-color: var(--text-muted);
+}
+
+.projects__folder[aria-expanded="true"] {
+  border-color: var(--prompt-user);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.projects__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.projects__name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.projects__folder-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.projects__summary {
+  grid-column: 1;
+  color: var(--text-muted);
+}
+
+.projects__toggle {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--prompt-path);
+  white-space: nowrap;
+}
+
+.projects__toggle::before {
+  content: "▸ ";
+}
+
+.projects__folder[aria-expanded="true"] .projects__toggle::before {
+  content: "▾ ";
+}
+
+@media (max-width: 39.99em) {
+  .projects__folder {
+    grid-template-columns: 1fr;
+  }
+
+  .projects__toggle {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .projects__folder-name {
+    display: none;
+  }
+}
+
+.projects__readme {
+  padding: var(--space-4);
+  background: var(--bg);
+  border: 1px solid var(--prompt-user);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.readme__cmd {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.readme__highlights {
+  margin: 0 0 var(--space-3);
+  padding-left: 1.25rem;
+}
+
+.readme__highlights li + li {
+  margin-top: var(--space-1);
+}
+
+.readme__team {
+  margin: 0 0 var(--space-3);
+  color: var(--text-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.1rem var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.readme__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.readme__private {
+  color: var(--text-muted);
+}
+
+.others {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.others li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.others li:last-child {
+  border-bottom: 0;
+}
+
+.others__name {
+  font-weight: 700;
+}
+
+.others__summary {
+  color: var(--text-muted);
+}
+
+.others__links {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Certificados e contato
+   ========================================================================== */
+
+.certs {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certs__item {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--border);
+}
+
+.certs__item p {
+  margin: 0;
+}
+
+.certs__name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.certs__meta,
+.certs__verify {
+  color: var(--text-muted);
+}
+
+.certs__verify code {
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+
+.contact {
+  margin: 0;
+}
+
+.contact__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.contact dt {
+  min-width: 9ch;
+  font-weight: 700;
+}
+
+.contact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
