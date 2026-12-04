@@ -186,6 +186,46 @@ kbd,
 }
 
 /* ==========================================================================
+   Idioma
+   ========================================================================== */
+
+/* Textos que aparecem antes do JavaScript (botão do boot): um por idioma. */
+[data-lang="en"] [data-lang-only="pt"],
+:root:not([data-lang="en"]) [data-lang-only="en"] {
+  display: none;
+}
+
+/* Em inglês, o conteúdo espera a tradução para não piscar em português.
+   Trava: aparece sozinho em 1,5 s mesmo se a tradução não chegar. */
+.i18n-pending .site-header,
+.i18n-pending main,
+.i18n-pending .site-footer {
+  visibility: hidden;
+  animation: i18n-reveal 0s linear 1.5s forwards;
+}
+
+@keyframes i18n-reveal {
+  to { visibility: visible; }
+}
+
+.lang-toggle {
+  min-width: 2.75rem;
+  justify-content: center;
+}
+
+/* Celular: o botão do terminal mostra só ">_" (o nome continua para leitores de tela). */
+@media (max-width: 29.99em) {
+  .terminal-open__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
    Cabeçalho e menu
    ========================================================================== */
 
@@ -268,6 +308,10 @@ kbd,
 }
 
 @media (max-width: 47.99em) {
+  .site-header {
+    gap: var(--space-2);
+  }
+
   .nav-toggle {
     display: inline-flex;
   }

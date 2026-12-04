@@ -3,10 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Davi Maia de Figueiredo — Portfólio</title>
-  <meta name="description" content="Portfólio de Davi Maia de Figueiredo, engenheiro de software em Brasília: dados, segurança e desenvolvimento.">
+  <title data-i18n="meta.title">Davi Maia de Figueiredo — Portfólio</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Portfólio de Davi Maia de Figueiredo, engenheiro de software em Brasília: dados, segurança e desenvolvimento.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1f242d">
+  <!-- Idioma: ?lang= na URL, depois a escolha salva, depois o idioma do navegador. -->
+  <script>
+    (function () {
+      var lang = "pt";
+      try {
+        var asked = new URLSearchParams(location.search).get("lang");
+        var saved = localStorage.getItem("lang");
+        if (asked === "pt" || asked === "en") lang = asked;
+        else if (saved === "pt" || saved === "en") lang = saved;
+        else if (!/^pt\b/i.test(navigator.language || "pt")) lang = "en";
+      } catch (error) { /* sem localStorage: português */ }
+      var root = document.documentElement;
+      root.dataset.lang = lang;
+      if (lang === "en") {
+        root.lang = "en";
+        root.classList.add("i18n-pending"); // esconde até a tradução chegar (máx. 1,5 s)
+      }
+    })();
+  </script>
   <!-- Boot só na primeira visita da sessão e nunca com movimento reduzido. -->
   <script>
     try {
@@ -16,6 +35,7 @@
     } catch (error) { /* sem sessionStorage: sem boot */ }
   </script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/boot.js" defer></script>
   <script src="js/timeline.js" defer></script>
@@ -24,16 +44,16 @@
 <body>
   <div class="boot" id="boot">
     <div class="boot__log" aria-hidden="true">
-      <p><span class="boot__ok">[  OK  ]</span> Iniciando a sessão de davi em Brasília – DF</p>
-      <p><span class="boot__ok">[  OK  ]</span> Montando ~/projetos</p>
-      <p><span class="boot__ok">[  OK  ]</span> Carregando habilidades: dados, desenvolvimento, segurança</p>
-      <p><span class="boot__ok">[  OK  ]</span> Conectando ao estágio no TCU</p>
+      <p><span class="boot__ok">[  OK  ]</span> Started session of user davi (Brasília, Brazil)</p>
+      <p><span class="boot__ok">[  OK  ]</span> Mounted ~/projetos</p>
+      <p><span class="boot__ok">[  OK  ]</span> Loaded skills: data, development, security</p>
+      <p><span class="boot__ok">[  OK  ]</span> Reached target tcu-internship.target</p>
       <p><span class="boot__ok">[  OK  ]</span> Started portfolio.service</p>
     </div>
-    <button class="boot__skip btn" type="button">Pular abertura</button>
+    <button class="boot__skip btn" type="button"><span data-lang-only="pt">Pular abertura</span><span data-lang-only="en">Skip intro</span></button>
   </div>
 
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
 
   <header class="site-header">
     <a class="site-header__brand" href="#inicio">
@@ -41,21 +61,25 @@
     </a>
 
     <button class="icon-btn terminal-open" type="button" aria-haspopup="dialog" aria-controls="terminal">
-      <span aria-hidden="true">&gt;_</span> terminal
+      <span aria-hidden="true">&gt;_</span> <span class="terminal-open__label">terminal</span>
+    </button>
+
+    <button class="icon-btn lang-toggle" type="button" data-i18n-attr="aria-label:lang.switchLabel" aria-label="Mudar o idioma para inglês">
+      <span data-i18n="lang.switch">EN</span>
     </button>
 
     <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       Menu
     </button>
 
-    <nav class="site-nav" id="site-nav" aria-label="Seções">
+    <nav class="site-nav" id="site-nav" aria-label="Seções" data-i18n-attr="aria-label:nav.label">
       <ul class="site-nav__list">
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#habilidades">Habilidades</a></li>
-        <li><a href="#trajetoria">Trajetória</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#certificados">Certificados</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#inicio" data-i18n="nav.inicio">Início</a></li>
+        <li><a href="#habilidades" data-i18n="nav.habilidades">Habilidades</a></li>
+        <li><a href="#trajetoria" data-i18n="nav.trajetoria">Trajetória</a></li>
+        <li><a href="#projetos" data-i18n="nav.projetos">Projetos</a></li>
+        <li><a href="#certificados" data-i18n="nav.certificados">Certificados</a></li>
+        <li><a href="#contato" data-i18n="nav.contato">Contato</a></li>
       </ul>
     </nav>
   </header>
@@ -75,20 +99,20 @@
           <div class="hero">
             <picture class="hero__photo">
               <source srcset="assets/img/davi.webp" type="image/webp">
-              <img src="assets/img/davi.jpg" alt="Foto de Davi Maia de Figueiredo" width="240" height="240" fetchpriority="high">
+              <img src="assets/img/davi.jpg" alt="Foto de Davi Maia de Figueiredo" data-i18n-attr="alt:hero.photoAlt" width="240" height="240" fetchpriority="high">
             </picture>
             <div class="hero__text">
               <h1 class="hero__name" id="inicio-title">Davi Maia de Figueiredo</h1>
-              <p class="hero__role">Engenheiro de software · dados, segurança e desenvolvimento</p>
-              <p class="hero__summary">
+              <p class="hero__role" data-i18n="hero.role">Engenheiro de software · dados, segurança e desenvolvimento</p>
+              <p class="hero__summary" data-i18n="hero.summary">
                 Concluí Engenharia de Software na UCB (colação em fevereiro de 2027) e sou
                 estagiário de ciência de dados e desenvolvimento no TCU. Procuro minha primeira vaga
                 júnior em dados, segurança (SOC, GRC, auditoria de TI) ou desenvolvimento.
               </p>
               <div class="btn-group">
-                <a class="btn btn--primary" href="#projetos">Ver projetos</a>
+                <a class="btn btn--primary" href="#projetos" data-i18n="hero.projects">Ver projetos</a>
                 <!-- Currículo: entra quando o PDF novo estiver em assets/ -->
-                <a class="btn" href="#contato">Contato</a>
+                <a class="btn" href="#contato" data-i18n="nav.contato">Contato</a>
               </div>
             </div>
           </div>
@@ -109,8 +133,8 @@
         <div class="window__body">
           <header class="section-head">
             <p class="section-head__cmd" aria-hidden="true"><span class="prompt__sign">$</span> neofetch</p>
-            <h2 class="section-head__title" id="habilidades-title">Habilidades</h2>
-            <p class="section-head__lead">Um resumo de quem sou e as ferramentas que uso, separadas por área. Ao lado de cada uma, onde eu usei.</p>
+            <h2 class="section-head__title" id="habilidades-title" data-i18n="nav.habilidades">Habilidades</h2>
+            <p class="section-head__lead" data-i18n="habilidades.lead">Um resumo de quem sou e as ferramentas que uso, separadas por área. Ao lado de cada uma, onde eu usei.</p>
           </header>
 
           <div class="neofetch">
@@ -120,79 +144,79 @@
 | |_| | |  | |
 |____/|_|  |_|</pre>
             <dl class="neofetch__info">
-              <div class="neofetch__host"><dt class="visually-hidden">Usuário</dt><dd><span class="prompt__user">davi</span>@<span class="prompt__user">brasilia</span></dd></div>
-              <div><dt>Formação</dt><dd>Engenharia de Software · UCB (2023–2026)</dd></div>
-              <div><dt>Local</dt><dd>Brasília – DF</dd></div>
-              <div><dt>Idiomas</dt><dd>português (nativo), inglês (fluente), espanhol (avançado)</dd></div>
-              <div><dt>Atual</dt><dd>estágio em ciência de dados e desenvolvimento · TCU</dd></div>
-              <div><dt>Busca</dt><dd>vaga júnior em dados, segurança ou desenvolvimento</dd></div>
-              <div><dt>Sistema</dt><dd>Linux (Ubuntu)</dd></div>
+              <div class="neofetch__host"><dt class="visually-hidden" data-i18n="neo.user">Usuário</dt><dd><span class="prompt__user">davi</span>@<span class="prompt__user">brasilia</span></dd></div>
+              <div><dt data-i18n="neo.edu">Formação</dt><dd data-i18n="neo.eduValue">Engenharia de Software · UCB (2023–2026)</dd></div>
+              <div><dt data-i18n="neo.place">Local</dt><dd data-i18n="neo.placeValue">Brasília – DF</dd></div>
+              <div><dt data-i18n="neo.langs">Idiomas</dt><dd data-i18n="neo.langsValue">português (nativo), inglês (fluente), espanhol (avançado)</dd></div>
+              <div><dt data-i18n="neo.now">Atual</dt><dd data-i18n="neo.nowValue">estágio em ciência de dados e desenvolvimento · TCU</dd></div>
+              <div><dt data-i18n="neo.seeking">Busca</dt><dd data-i18n="neo.seekingValue">vaga júnior em dados, segurança ou desenvolvimento</dd></div>
+              <div><dt data-i18n="neo.os">Sistema</dt><dd>Linux (Ubuntu)</dd></div>
             </dl>
           </div>
 
           <div class="skills">
             <section class="skills__track" aria-labelledby="trilha-dados">
-              <h3 class="skills__title" id="trilha-dados">Dados</h3>
+              <h3 class="skills__title" id="trilha-dados" data-i18n="skills.track.dados">Dados</h3>
               <ul class="skills__list">
-                <li>SQL (T-SQL, PL/SQL) <span class="skills__where">usado em: <a href="#commit-tcu">TCU</a></span></li>
-                <li>SQL Server: stored procedures, pivot dinâmico <span class="skills__where">usado em: <a href="#commit-tcu">TCU</a></span></li>
-                <li>Python e Pandas <span class="skills__where">usado em: <a href="#commit-tcu">TCU</a>, <a href="#commit-mma">Min. do Meio Ambiente</a></span></li>
-                <li>Parquet, DuckDB <span class="skills__where">usado em: <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
-                <li>Power BI <span class="skills__where">usado em: <a href="#commit-tcu">TCU</a>, <a href="#commit-mma">Min. do Meio Ambiente</a></span></li>
-                <li>ArcGIS <span class="skills__where">usado em: <a href="#commit-tcu">TCU</a></span></li>
-                <li>Streamlit <span class="skills__where">usado em: <a href="#commit-mma">Min. do Meio Ambiente</a></span></li>
-                <li>Dados públicos: CNES/DATASUS, IBGE, ANS <span class="skills__where">usado em: <a href="#projeto-psicatalogo">PsiCatálogo</a> (ANS, CNES)</span></li>
-                <li>Excel avançado</li>
+                <li>SQL (T-SQL, PL/SQL) <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#commit-tcu">TCU</a></span></li>
+                <li><span data-i18n="skill.sqlserver">SQL Server: stored procedures, pivot dinâmico</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#commit-tcu">TCU</a></span></li>
+                <li><span data-i18n="skill.pandas">Python e Pandas</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#commit-tcu">TCU</a>, <a href="#commit-mma" data-i18n="org.mma">Min. do Meio Ambiente</a></span></li>
+                <li>Parquet, DuckDB <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
+                <li>Power BI <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#commit-tcu">TCU</a>, <a href="#commit-mma" data-i18n="org.mma">Min. do Meio Ambiente</a></span></li>
+                <li>ArcGIS <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#commit-tcu">TCU</a></span></li>
+                <li>Streamlit <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#commit-mma" data-i18n="org.mma">Min. do Meio Ambiente</a></span></li>
+                <li><span data-i18n="skill.public">Dados públicos: CNES/DATASUS, IBGE, ANS</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-psicatalogo">PsiCatálogo</a> (ANS, CNES)</span></li>
+                <li><span data-i18n="skill.excel">Excel avançado</span></li>
               </ul>
             </section>
 
             <section class="skills__track" aria-labelledby="trilha-dev">
-              <h3 class="skills__title" id="trilha-dev">Desenvolvimento</h3>
+              <h3 class="skills__title" id="trilha-dev" data-i18n="skills.track.dev">Desenvolvimento</h3>
               <ul class="skills__list">
-                <li>FastAPI <span class="skills__where">usado em: <a href="#projeto-decada">Década</a>, <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
-                <li>SQLAlchemy, Alembic, PostgreSQL <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
-                <li>React Native, Expo e TypeScript <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
-                <li>Oracle APEX <span class="skills__where">usado em: <a href="#commit-tcu">TCU</a></span></li>
-                <li>NestJS, TypeORM, Node.js <span class="skills__where">usado em: API Hortifruti</span></li>
-                <li>HTML, CSS e JavaScript <span class="skills__where">usado em: <a href="#projeto-site-oseil">Site da Oseil</a>, <a href="#projeto-psicatalogo">PsiCatálogo</a>, <a href="#projeto-penguru">Penguru</a></span></li>
-                <li>APIs REST e webhooks <span class="skills__where">usado em: <a href="#projeto-decada">Década</a>, <a href="#projeto-chatbot-leads">Chatbot de leads</a></span></li>
-                <li>Coleta de dados na web: Playwright, BeautifulSoup <span class="skills__where">usado em: <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
-                <li>Testes: pytest, Jest, Postman <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
+                <li>FastAPI <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a>, <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
+                <li>SQLAlchemy, Alembic, PostgreSQL <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
+                <li><span data-i18n="skill.rn">React Native, Expo e TypeScript</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
+                <li>Oracle APEX <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#commit-tcu">TCU</a></span></li>
+                <li>NestJS, TypeORM, Node.js <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <span data-i18n="name.hortifruti">API Hortifruti</span></span></li>
+                <li><span data-i18n="skill.web">HTML, CSS e JavaScript</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-site-oseil" data-i18n="name.oseil">Site da Oseil</a>, <a href="#projeto-psicatalogo">PsiCatálogo</a>, <a href="#projeto-penguru">Penguru</a></span></li>
+                <li><span data-i18n="skill.rest">APIs REST e webhooks</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a>, <a href="#projeto-chatbot-leads" data-i18n="name.chatbot">Chatbot de leads</a></span></li>
+                <li><span data-i18n="skill.scraping">Coleta de dados na web: Playwright, BeautifulSoup</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
+                <li><span data-i18n="skill.tests">Testes: pytest, Jest, Postman</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
               </ul>
             </section>
 
             <section class="skills__track" aria-labelledby="trilha-infra">
-              <h3 class="skills__title" id="trilha-infra">Infraestrutura</h3>
+              <h3 class="skills__title" id="trilha-infra" data-i18n="skills.track.infra">Infraestrutura</h3>
               <ul class="skills__list">
-                <li>Linux (Ubuntu) <span class="skills__where">usado em: <a href="#projeto-penguru">Penguru</a></span></li>
-                <li>Docker e Docker Compose <span class="skills__where">usado em: <a href="#projeto-scraping-transparencia">Scraping Transparência</a>, <a href="#projeto-chatbot-leads">Chatbot de leads</a>, <a href="#projeto-penguru">Penguru</a>, <a href="#commit-mma">Min. do Meio Ambiente</a></span></li>
-                <li>GitHub Actions <span class="skills__where">usado em: <a href="#projeto-decada">Década</a>, <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
-                <li>GitLab CI <span class="skills__where">usado em: trabalhos da faculdade</span></li>
-                <li>Render, Neon <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
-                <li>Fly.io <span class="skills__where">usado em: <a href="#projeto-scraping-transparencia">Scraping Transparência</a>, <a href="#projeto-penguru">Penguru</a>, Dashboard A3P</span></li>
+                <li>Linux (Ubuntu) <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-penguru">Penguru</a></span></li>
+                <li><span data-i18n="skill.docker">Docker e Docker Compose</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-scraping-transparencia">Scraping Transparência</a>, <a href="#projeto-chatbot-leads" data-i18n="name.chatbot">Chatbot de leads</a>, <a href="#projeto-penguru">Penguru</a>, <a href="#commit-mma" data-i18n="org.mma">Min. do Meio Ambiente</a></span></li>
+                <li>GitHub Actions <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a>, <a href="#projeto-scraping-transparencia">Scraping Transparência</a></span></li>
+                <li>GitLab CI <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <span data-i18n="name.coursework">trabalhos da faculdade</span></span></li>
+                <li>Render, Neon <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
+                <li>Fly.io <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-scraping-transparencia">Scraping Transparência</a>, <a href="#projeto-penguru">Penguru</a>, <span data-i18n="name.a3p">Dashboard A3P</span></span></li>
               </ul>
             </section>
 
             <section class="skills__track" aria-labelledby="trilha-ia">
-              <h3 class="skills__title" id="trilha-ia">Inteligência artificial</h3>
+              <h3 class="skills__title" id="trilha-ia" data-i18n="skills.track.ia">Inteligência artificial</h3>
               <ul class="skills__list">
-                <li>API do Claude <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
-                <li>Gemini, n8n <span class="skills__where">usado em: <a href="#projeto-chatbot-leads">Chatbot de leads</a></span></li>
-                <li>MediaPipe, Random Forest <span class="skills__where">usado em: <a href="#projeto-libras-virtual">Libras Virtual</a></span></li>
-                <li>Árvore de decisão, lógica fuzzy <span class="skills__where">usado em: Evasão acadêmica</span></li>
-                <li>K-Means <span class="skills__where">usado em: Transporte Público DF</span></li>
+                <li><span data-i18n="skill.claude">API do Claude</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
+                <li>Gemini, n8n <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-chatbot-leads" data-i18n="name.chatbot">Chatbot de leads</a></span></li>
+                <li>MediaPipe, Random Forest <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-libras-virtual">Libras Virtual</a></span></li>
+                <li><span data-i18n="skill.tree">Árvore de decisão, lógica fuzzy</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <span data-i18n="name.evasao">Evasão acadêmica</span></span></li>
+                <li>K-Means <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <span data-i18n="name.transporte">Transporte Público DF</span></span></li>
               </ul>
             </section>
 
             <section class="skills__track" aria-labelledby="trilha-seg">
-              <h3 class="skills__title" id="trilha-seg">Segurança</h3>
+              <h3 class="skills__title" id="trilha-seg" data-i18n="skills.track.seg">Segurança</h3>
               <ul class="skills__list">
-                <li>LGPD aplicada <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
-                <li>JWT, bcrypt <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
-                <li>Controle de acesso por papéis <span class="skills__where">usado em: <a href="#projeto-decada">Década</a></span></li>
-                <li>Fundamentos de ISO 27001</li>
-                <li>Noções de Nmap, Burp Suite, OWASP ZAP</li>
-                <li>Introduction to Cybersecurity <span class="skills__where"><a href="#certificados">certificado Cisco</a></span></li>
+                <li><span data-i18n="skill.lgpd">LGPD aplicada</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
+                <li>JWT, bcrypt <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
+                <li><span data-i18n="skill.rbac">Controle de acesso por papéis</span> <span class="skills__where"><span data-i18n="skills.usedIn">usado em:</span> <a href="#projeto-decada">Década</a></span></li>
+                <li><span data-i18n="skill.iso">Fundamentos de ISO 27001</span></li>
+                <li><span data-i18n="skill.tools">Noções de Nmap, Burp Suite, OWASP ZAP</span></li>
+                <li>Introduction to Cybersecurity <span class="skills__where"><a href="#certificados" data-i18n="skills.cisco">certificado Cisco</a></span></li>
               </ul>
             </section>
           </div>
@@ -209,57 +233,57 @@
         <div class="window__body">
           <header class="section-head">
             <p class="section-head__cmd" aria-hidden="true"><span class="prompt__sign">$</span> git log --graph</p>
-            <h2 class="section-head__title" id="trajetoria-title">Trajetória</h2>
-            <p class="section-head__lead">Da entrada na faculdade até hoje, do mais recente para o mais antigo.</p>
+            <h2 class="section-head__title" id="trajetoria-title" data-i18n="nav.trajetoria">Trajetória</h2>
+            <p class="section-head__lead" data-i18n="trajetoria.lead">Da entrada na faculdade até hoje, do mais recente para o mais antigo.</p>
           </header>
 
           <div class="timeline-tools" data-timeline-tools hidden>
-            <div class="filters" role="group" aria-label="Filtrar trajetória">
-              <button class="filter" type="button" data-filter="todos" aria-pressed="true">Tudo</button>
-              <button class="filter" type="button" data-filter="estagio" aria-pressed="false">Estágios</button>
-              <button class="filter" type="button" data-filter="formacao" aria-pressed="false">Formação</button>
-              <button class="filter" type="button" data-filter="projeto" aria-pressed="false">Projetos</button>
-              <button class="filter" type="button" data-filter="certificado" aria-pressed="false">Certificados</button>
+            <div class="filters" role="group" aria-label="Filtrar trajetória" data-i18n-attr="aria-label:tl.filterLabel">
+              <button class="filter" type="button" data-filter="todos" aria-pressed="true" data-i18n="tl.filter.todos">Tudo</button>
+              <button class="filter" type="button" data-filter="estagio" aria-pressed="false" data-i18n="tl.filter.estagio">Estágios</button>
+              <button class="filter" type="button" data-filter="formacao" aria-pressed="false" data-i18n="tl.filter.formacao">Formação</button>
+              <button class="filter" type="button" data-filter="projeto" aria-pressed="false" data-i18n="tl.filter.projeto">Projetos</button>
+              <button class="filter" type="button" data-filter="certificado" aria-pressed="false" data-i18n="tl.filter.certificado">Certificados</button>
             </div>
-            <p class="timeline-tools__hint" id="gitlog-hint">Dica: selecione um item e use <kbd>↑</kbd> <kbd>↓</kbd> para navegar.</p>
+            <p class="timeline-tools__hint" id="gitlog-hint"><span data-i18n="tl.hintA">Dica: selecione um item e use</span> <kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="tl.hintB">para navegar.</span></p>
             <p class="visually-hidden" data-timeline-status aria-live="polite"></p>
           </div>
 
           <ol class="gitlog" aria-describedby="gitlog-hint">
             <li class="gitlog__commit" id="commit-conclusao" data-type="formacao">
-              <p class="gitlog__head"><span class="gitlog__date">nov/2026</span> <span class="badge">Formação</span></p>
-              <h3 class="gitlog__title">Conclusão de Engenharia de Software</h3>
-              <p class="gitlog__body">Curso concluído na Universidade Católica de Brasília; colação em fevereiro de 2027.</p>
+              <p class="gitlog__head"><span class="gitlog__date" data-i18n="tl.date.nov2026">nov/2026</span> <span class="badge" data-i18n="tl.badge.formacao">Formação</span></p>
+              <h3 class="gitlog__title" data-i18n="tl.conclusao.title">Conclusão de Engenharia de Software</h3>
+              <p class="gitlog__body" data-i18n="tl.conclusao.body">Curso concluído na Universidade Católica de Brasília; colação em fevereiro de 2027.</p>
             </li>
             <li class="gitlog__commit" id="commit-cisco" data-type="certificado">
-              <p class="gitlog__head"><span class="gitlog__date">out/2026</span> <span class="badge">Certificado</span></p>
+              <p class="gitlog__head"><span class="gitlog__date" data-i18n="tl.date.out2026">out/2026</span> <span class="badge" data-i18n="tl.badge.certificado">Certificado</span></p>
               <h3 class="gitlog__title">Introduction to Cybersecurity, Cisco</h3>
-              <p class="gitlog__body">Primeiro certificado da trilha de segurança, pela Cisco Networking Academy.</p>
+              <p class="gitlog__body" data-i18n="tl.cisco.body">Primeiro certificado da trilha de segurança, pela Cisco Networking Academy.</p>
             </li>
             <li class="gitlog__commit" id="commit-decada" data-type="projeto">
-              <p class="gitlog__head"><span class="gitlog__date">2026</span> <span class="badge">Projeto</span></p>
-              <h3 class="gitlog__title">Década publicado em demonstração</h3>
-              <p class="gitlog__body">O projeto de maior destaque: app de lista de compras a partir do plano da nutricionista, feito em equipe. <a href="#projeto-decada">Ver o projeto</a>.</p>
+              <p class="gitlog__head"><span class="gitlog__date">2026</span> <span class="badge" data-i18n="tl.badge.projeto">Projeto</span></p>
+              <h3 class="gitlog__title" data-i18n="tl.decada.title">Década publicado em demonstração</h3>
+              <p class="gitlog__body"><span data-i18n="tl.decada.body">O projeto de maior destaque: app de lista de compras a partir do plano da nutricionista, feito em equipe.</span> <a href="#projeto-decada" data-i18n="tl.seeProject">Ver o projeto</a></p>
             </li>
             <li class="gitlog__commit" id="commit-oseil" data-type="projeto">
-              <p class="gitlog__head"><span class="gitlog__date">mai – jun/2026</span> <span class="badge">Freelance</span></p>
-              <h3 class="gitlog__title">Site institucional da Oseil Junior Engenharia</h3>
-              <p class="gitlog__body">Trabalho freelance para um cliente real, em HTML, CSS e JavaScript puros. <a href="#projeto-site-oseil">Ver o projeto</a>.</p>
+              <p class="gitlog__head"><span class="gitlog__date" data-i18n="tl.date.oseil">mai – jun/2026</span> <span class="badge">Freelance</span></p>
+              <h3 class="gitlog__title" data-i18n="tl.oseil.title">Site institucional da Oseil Junior Engenharia</h3>
+              <p class="gitlog__body"><span data-i18n="tl.oseil.body">Trabalho freelance para um cliente real, em HTML, CSS e JavaScript puros.</span> <a href="#projeto-site-oseil" data-i18n="tl.seeProject">Ver o projeto</a></p>
             </li>
             <li class="gitlog__commit" id="commit-tcu" data-type="estagio">
-              <p class="gitlog__head"><span class="gitlog__date">jun/2025 – hoje</span> <span class="badge badge--now">Atual</span> <span class="badge">Estágio</span></p>
-              <h3 class="gitlog__title">Estágio em Ciência de Dados e Desenvolvimento, TCU</h3>
-              <p class="gitlog__body">No Tribunal de Contas da União: desenvolvimento em Oracle APEX e PL/SQL, consultas e procedimentos em SQL Server, tratamento de dados com Python e Pandas, e painéis em Power BI integrados ao ArcGIS.</p>
+              <p class="gitlog__head"><span class="gitlog__date" data-i18n="tl.date.tcu">jun/2025 – hoje</span> <span class="badge badge--now" data-i18n="tl.badge.now">Atual</span> <span class="badge" data-i18n="tl.badge.estagio">Estágio</span></p>
+              <h3 class="gitlog__title" data-i18n="tl.tcu.title">Estágio em Ciência de Dados e Desenvolvimento, TCU</h3>
+              <p class="gitlog__body" data-i18n="tl.tcu.body">No Tribunal de Contas da União: desenvolvimento em Oracle APEX e PL/SQL, consultas e procedimentos em SQL Server, tratamento de dados com Python e Pandas, e painéis em Power BI integrados ao ArcGIS.</p>
             </li>
             <li class="gitlog__commit" id="commit-mma" data-type="estagio">
-              <p class="gitlog__head"><span class="gitlog__date">nov/2024 – jun/2025</span> <span class="badge">Estágio</span></p>
-              <h3 class="gitlog__title">Estágio em Análise de Dados, Ministério do Meio Ambiente</h3>
-              <p class="gitlog__body">Dashboard do programa A3P em Streamlit e Pandas, empacotado com Docker, e painéis em Power BI.</p>
+              <p class="gitlog__head"><span class="gitlog__date" data-i18n="tl.date.mma">nov/2024 – jun/2025</span> <span class="badge" data-i18n="tl.badge.estagio">Estágio</span></p>
+              <h3 class="gitlog__title" data-i18n="tl.mma.title">Estágio em Análise de Dados, Ministério do Meio Ambiente</h3>
+              <p class="gitlog__body" data-i18n="tl.mma.body">Dashboard do programa A3P em Streamlit e Pandas, empacotado com Docker, e painéis em Power BI.</p>
             </li>
             <li class="gitlog__commit" id="commit-ucb" data-type="formacao">
-              <p class="gitlog__head"><span class="gitlog__date">2023</span> <span class="badge">Formação</span></p>
-              <h3 class="gitlog__title">Início em Engenharia de Software, UCB</h3>
-              <p class="gitlog__body">Primeiros projetos em C e Python.</p>
+              <p class="gitlog__head"><span class="gitlog__date">2023</span> <span class="badge" data-i18n="tl.badge.formacao">Formação</span></p>
+              <h3 class="gitlog__title" data-i18n="tl.ucb.title">Início em Engenharia de Software, UCB</h3>
+              <p class="gitlog__body" data-i18n="tl.ucb.body">Primeiros projetos em C e Python.</p>
             </li>
           </ol>
         </div>
@@ -275,8 +299,8 @@
         <div class="window__body">
           <header class="section-head">
             <p class="section-head__cmd" aria-hidden="true"><span class="prompt__sign">$</span> ls -la ~/projetos</p>
-            <h2 class="section-head__title" id="projetos-title">Projetos</h2>
-            <p class="section-head__lead">Os principais primeiro. Clique em um projeto para ver o que ele faz, as tecnologias e os links.</p>
+            <h2 class="section-head__title" id="projetos-title" data-i18n="nav.projetos">Projetos</h2>
+            <p class="section-head__lead" data-i18n="projetos.lead">Os principais primeiro. Clique em um projeto para ver o que ele faz, as tecnologias e os links.</p>
           </header>
 
           <div class="projects" data-projects>
@@ -286,7 +310,7 @@
             </noscript>
           </div>
 
-          <h3 class="subhead">Outros projetos</h3>
+          <h3 class="subhead" data-i18n="proj.others">Outros projetos</h3>
           <ul class="others" data-others></ul>
         </div>
       </div>
@@ -301,22 +325,22 @@
         <div class="window__body">
           <header class="section-head">
             <p class="section-head__cmd" aria-hidden="true"><span class="prompt__sign">$</span> ls /etc/certs</p>
-            <h2 class="section-head__title" id="certificados-title">Certificados</h2>
-            <p class="section-head__lead">Cursos concluídos e em andamento, com o link ou o código para conferir.</p>
+            <h2 class="section-head__title" id="certificados-title" data-i18n="nav.certificados">Certificados</h2>
+            <p class="section-head__lead" data-i18n="certificados.lead">Cursos concluídos e em andamento, com o link ou o código para conferir.</p>
           </header>
           <ul class="certs">
             <li class="certs__item">
               <p class="certs__name">Introduction to Cybersecurity</p>
-              <p class="certs__meta">Cisco Networking Academy · 31/10/2026</p>
-              <p class="certs__verify"><a href="https://www.credly.com/badges/a294fd43-07f4-41b9-aece-e2251cafc62b">Verificar na Credly</a></p>
+              <p class="certs__meta" data-i18n="cert.cisco.meta">Cisco Networking Academy · 31/10/2026</p>
+              <p class="certs__verify"><a href="https://www.credly.com/badges/a294fd43-07f4-41b9-aece-e2251cafc62b" data-i18n="cert.credly">Verificar na Credly</a></p>
             </li>
             <li class="certs__item">
-              <p class="certs__name">Curso Básico de Apex</p>
-              <p class="certs__meta">Instituto Serzedello Corrêa (TCU) · 20 h · set/2025</p>
-              <p class="certs__verify">Código de autenticação: <code>ISC.C4020A2122.C3192A32.C3226452</code></p>
+              <p class="certs__name" data-i18n="cert.apex.name">Curso Básico de Apex</p>
+              <p class="certs__meta" data-i18n="cert.apex.meta">Instituto Serzedello Corrêa (TCU) · 20 h · set/2025</p>
+              <p class="certs__verify"><span data-i18n="cert.authCode">Código de autenticação:</span> <code>ISC.C4020A2122.C3192A32.C3226452</code></p>
             </li>
             <li class="certs__item">
-              <p class="certs__name">Ethical Hacker <span class="badge badge--now">Em andamento</span></p>
+              <p class="certs__name">Ethical Hacker <span class="badge badge--now" data-i18n="cert.inProgress">Em andamento</span></p>
               <p class="certs__meta">Cisco Networking Academy</p>
             </li>
           </ul>
@@ -333,13 +357,13 @@
         <div class="window__body">
           <header class="section-head">
             <p class="section-head__cmd" aria-hidden="true"><span class="prompt__sign">$</span> ssh davi@contato</p>
-            <h2 class="section-head__title" id="contato-title">Contato</h2>
-            <p class="section-head__lead">Estou buscando a primeira vaga júnior. Fale comigo por qualquer um destes canais.</p>
+            <h2 class="section-head__title" id="contato-title" data-i18n="nav.contato">Contato</h2>
+            <p class="section-head__lead" data-i18n="contato.lead">Estou buscando a primeira vaga júnior. Fale comigo por qualquer um destes canais.</p>
           </header>
           <dl class="contact">
             <!-- Currículo: entra quando o Davi terminar a nova versão. -->
             <div class="contact__row">
-              <dt>E-mail</dt>
+              <dt data-i18n="contact.email">E-mail</dt>
               <dd><a href="mailto:maiadavi7@gmail.com">maiadavi7@gmail.com</a></dd>
             </div>
             <div class="contact__row">
@@ -357,20 +381,20 @@
   </main>
 
   <footer class="site-footer">
-    <p>Davi Maia de Figueiredo · Brasília – DF</p>
+    <p data-i18n="footer.text">Davi Maia de Figueiredo · Brasília – DF</p>
   </footer>
   <dialog class="term" id="terminal" aria-labelledby="terminal-title">
     <div class="window term__window">
       <div class="window__bar">
         <div class="window__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <h2 class="window__title" id="terminal-title">Terminal · digite <code>help</code></h2>
-        <button class="term__close" type="button" aria-label="Fechar terminal">×</button>
+        <h2 class="window__title" id="terminal-title">Terminal · <span data-i18n="term.type">digite</span> <code>help</code></h2>
+        <button class="term__close" type="button" aria-label="Fechar terminal" data-i18n-attr="aria-label:term.close">×</button>
       </div>
       <div class="term__body">
         <div class="term__output" role="log" aria-live="polite"></div>
         <form class="term__form" autocomplete="off">
           <span class="prompt term__prompt" aria-hidden="true"><span class="prompt__user">davi@brasilia</span><span class="prompt__sep">:</span><span class="prompt__path">~</span><span class="prompt__sign">$</span></span>
-          <input class="term__input" type="text" aria-label="Comando do terminal" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+          <input class="term__input" type="text" aria-label="Comando do terminal" data-i18n-attr="aria-label:term.inputLabel" autocapitalize="off" spellcheck="false" enterkeyhint="send">
         </form>
       </div>
     </div>
