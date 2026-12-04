@@ -482,6 +482,30 @@ kbd,
    Início
    ========================================================================== */
 
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 40em) {
+  .hero {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-6);
+  }
+}
+
+.hero__photo img {
+  display: block;
+  width: clamp(8.5rem, 30vw, 13rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--prompt-user);
+  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--border);
+}
+
 .hero__name {
   margin: var(--space-2) 0 var(--space-1);
   font-family: var(--font-mono);

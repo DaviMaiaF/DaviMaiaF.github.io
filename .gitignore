@@ -7,3 +7,6 @@ CLAUDE.md
 Thumbs.db
 .vscode/
 *.swp
+
+# Foto original (no site vai só a versão otimizada em assets/img/)
+picture/
