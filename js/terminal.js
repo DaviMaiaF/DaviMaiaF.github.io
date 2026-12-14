@@ -23,12 +23,13 @@
     trajetoria: "trajetoria", journey: "trajetoria",
     projetos: "projetos", projects: "projetos",
     certificados: "certificados", certificates: "certificados",
+    recomendacoes: "recomendacoes", recommendations: "recomendacoes",
     contato: "contato", contact: "contato",
   };
   const sectionNames = () =>
     window.i18n.lang === "en"
-      ? ["home", "skills", "journey", "projects", "certificates", "contact"]
-      : ["inicio", "habilidades", "trajetoria", "projetos", "certificados", "contato"];
+      ? ["home", "skills", "journey", "projects", "certificates", "recommendations", "contact"]
+      : ["inicio", "habilidades", "trajetoria", "projetos", "certificados", "recomendacoes", "contato"];
 
   const contacts = [
     ["e-mail", "mailto:maiadavi7@gmail.com", "maiadavi7@gmail.com"],
