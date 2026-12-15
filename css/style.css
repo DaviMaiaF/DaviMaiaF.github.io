@@ -1111,6 +1111,11 @@ kbd {
   margin: var(--space-2) 0 0;
 }
 
+.reco__more + .reco,
+.reco__more--all {
+  margin-top: var(--space-5);
+}
+
 .contact {
   margin: 0;
 }
